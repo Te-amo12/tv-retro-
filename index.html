@@ -3,18 +3,33 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Un rincón hecho a mano para ti: cartas, canciones, notitas y nuestro contador de días juntos.">
+  <meta name="theme-color" content="#fbe8e6">
+  <meta name="color-scheme" content="light">
+  <meta property="og:title" content="Para ti, amor ♡">
+  <meta property="og:description" content="Un rincón hecho a mano para ti.">
+  <meta property="og:type" content="website">
   <title>Para ti, amor ♡</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=VT323&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Ctext%20y='52'%20font-size='52'%3E%E2%99%A1%3C/text%3E%3C/svg%3E">
 </head>
 <body>
-  <!-- Dibujos propios reutilizables: trazo de tinta, no iconos de sistema -->
+  <!-- Dibujos reutilizables: trazo de tinta, no iconos de sistema -->
   <svg class="oculto" aria-hidden="true">
     <symbol id="i-carta" viewBox="0 0 64 64"><path fill="#fff6e8" d="M7 17q25-3 50 1l-1 31q-24 3-48 0Z"/><path fill="none" d="M8 18q15 17 24 18 9-1 24-17"/><path fill="#e0558a" d="M32 43c-12-7-7-16 0-9 7-7 12 2 0 9Z"/></symbol>
     <symbol id="i-mixtape" viewBox="0 0 64 64"><path fill="#bfe0b8" d="M5 15q27-3 54 0l-1 35q-26 3-52 0Z"/><path fill="#fff6e8" d="M12 22h40v17H12Z"/><circle fill="#ffd6e4" cx="22" cy="31" r="5"/><circle fill="#ffd6e4" cx="42" cy="31" r="5"/><path fill="none" d="M18 50l4-7h20l4 7"/></symbol>
     <symbol id="i-notas" viewBox="0 0 64 64"><path fill="#fff1a8" d="M11 11l43 2-2 29-12 13-30-2Z"/><path fill="#f6d97a" d="M40 55l1-13 11 0Z"/><path fill="none" d="M20 25h25M20 34h24M20 43h13"/></symbol>
     <symbol id="i-lirio" viewBox="0 0 60 90"><path fill="none" stroke="#6f9433" d="M30 88q-5-30 0-52"/><path fill="#a9c658" stroke="#5f8030" d="M29 78Q8 72 6 50q20 6 23 28ZM31 66q18-4 22-24-19 4-22 24Z"/><g fill="#f6a9c4" stroke="#b8446c"><path d="M30 38Q16 22 30 3q14 19 0 35Z"/><path d="M30 38Q8 40 3 20q22-3 27 18Z"/><path d="M30 38q22 2 27-18-22-3-27 18Z"/></g><path fill="none" stroke="#d99a2b" d="M30 36l-7-17M30 36l8-15M30 36l1-22"/></symbol>
   </svg>
+
+  <!-- Entrada suave: un corazón que late mientras carga todo -->
+  <div id="cargando" aria-hidden="true"><span class="cargando-corazon">♡</span></div>
+
+  <!-- Silencio global: aparece después de abrir el sobre -->
+  <button id="som" aria-label="Silenciar sonidos" aria-pressed="false">🔊</button>
 
   <main>
     <!-- Escena 1: sobre y ramo -->
@@ -34,7 +49,7 @@
     <!-- Escena 2: sala con la tele -->
     <section class="escena fuera" id="tele" aria-label="Televisor">
       <h2>conéctalo para ver qué hay dentro</h2>
-      <figure class="cuadro"><img src="img/foto1.jpg" alt="Nuestro dibujo"></figure>
+      <figure class="cuadro"><img src="img/foto1.jpg" alt="Nuestro dibujo" loading="lazy"></figure>
       <div class="aparato">
         <i class="antena antena-1"></i><i class="antena antena-2"></i>
         <div class="vidrio"><div class="pantalla"><canvas width="96" height="72"></canvas><div class="mensaje">sin señal ♡</div></div></div>
@@ -62,13 +77,20 @@
 
     <!-- Escena 4: escritorio -->
     <section class="escena fuera" id="escritorio" aria-label="Escritorio">
+      <div id="estrellas" aria-hidden="true"></div>
       <button id="astro" aria-label="Cambiar entre día, atardecer y noche"></button>
       <i class="nube nube-1"></i><i class="nube nube-2"></i>
       <i class="loma loma-1"></i><i class="loma loma-2"></i>
       <svg class="flor flor-1" aria-hidden="true"><use href="#i-lirio"/></svg>
       <svg class="flor flor-2" aria-hidden="true"><use href="#i-lirio"/></svg>
       <svg class="flor flor-3" aria-hidden="true"><use href="#i-lirio"/></svg>
-      <header class="saludo"><h1>nuestro rincón</h1><time id="hora"></time></header>
+      <header class="saludo">
+        <div>
+          <h1>nuestro rincón</h1>
+          <p class="saludo-dia" id="saludo-dia"></p>
+        </div>
+        <time id="hora"></time>
+      </header>
       <i class="bicho bicho-1"></i><i class="bicho bicho-2"></i><i class="bicho bicho-3"></i>
       <div id="jardin"></div>
       <p class="consejo">toca el pasto y planta un lirio</p>
@@ -83,6 +105,8 @@
     <filter id="ruido"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
     <rect width="100%" height="100%" filter="url(#ruido)"/>
   </svg>
+
+  <noscript><div style="position:fixed;inset:0;display:grid;place-content:center;background:#fbe8e6;z-index:5000;font-family:sans-serif;padding:24px;text-align:center;">Esta página necesita JavaScript para funcionar. Actívalo y recarga ♡</div></noscript>
 
   <!-- music.js va primero porque script.js usa sus datos -->
   <script src="js/music.js"></script>
