@@ -5,7 +5,6 @@ const DATA_BASE = {
   canciones: [
     { id: 'small-worlds', titulo: 'Small Worlds', artista: 'Mac Miller', letra: '', youtubeId: 'OyU5bkxqS_Q' },
     { id: 'my-one-and-only-love', titulo: 'My One and Only Love', artista: 'Mon Laferte, Natalia Lafourcade y Silvana Estrada', letra: '', youtubeId: 'lcoqOPaBe9M' },
-    { id: 'yoko', titulo: 'Yoko', artista: 'Álvaro Díaz', letra: '', youtubeId: 'oWOPF2tZqm0' },
     { id: 'primaveral', titulo: 'Primaveral', artista: 'Mon Laferte', letra: '', youtubeId: 'plUBZosuW7M' },
     { id: 'azul', titulo: 'Azul', artista: 'Zoé', letra: '', youtubeId: 'TeqXZY4P6Mk' }
   ],
