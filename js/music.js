@@ -91,6 +91,14 @@ function renderCancion(id) {
   return true;
 }
 
+/* Si el dueño no permite oírla aquí, se abre en una ventanita de YouTube */
+function ofrecerVentana(cancion) {
+  const boton = Object.assign(document.createElement('button'), { className: 'boton', textContent: '♡ escuchar en una ventanita' });
+  boton.onclick = () => window.open('https://www.youtube.com/watch?v=' + encodeURIComponent(cancion.youtubeId), 'cancion', 'width=480,height=420');
+  Reproductor.aviso('Esta solo suena en YouTube ');
+  Reproductor.raiz?.querySelector('.aviso').append(boton);
+}
+
 /* Respuestas del video: pasa sola a la siguiente canción */
 addEventListener('message', e => {
   if (!Reproductor.video || e.source !== Reproductor.video.contentWindow) return;
@@ -99,7 +107,7 @@ addEventListener('message', e => {
   Reproductor.listo = true;
   if (dato.event === 'onError') {
     Reproductor.estado(false);
-    Reproductor.aviso('Esta no se deja poner aquí. Prueba con ⏭');
+    ofrecerVentana(Reproductor.lista[Reproductor.i]);
   }
   if (dato.event === 'onStateChange') {
     if (dato.info === 0) Reproductor.siguiente();
