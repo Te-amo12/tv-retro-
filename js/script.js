@@ -1,5 +1,6 @@
-/* Orquestador: florero antiguo, televisor tallado, cielo vivo y libro abierto. */
+/* Orquestador: datos, escenas, florero, televisor, clave y nuestro rincón. */
 
+/* ===== EDITA AQUÍ TUS TEXTOS ===== */
 const DATOS = {
   desde: '2026-11-15T00:00:00-05:00',
   clave: '1511',
@@ -19,14 +20,16 @@ const DATOS = {
   dibujos: [
     {
       src: 'img/foto1.jpg',
-      pie: 'Así te digo: mi amor ♡',
+      pie: 'Tú y yo, sentaditos ♡',
       detras: 'Aunque pasen los días y cambien los meses, siempre vas a ser mi lugar favorito.'
     },
     {
       src: 'img/foto2.jpg',
       pie: 'Abrigaditos juntos 🧣',
       detras: 'Promesa de diciembre: compartir bufanda, risas y todo lo bonito que venga.'
-    }
+    },
+    { src: 'img/foto3.jpg', pie: 'Así te digo: mi amor 🌹', detras: 'Mi forma favorita de llamarte siempre va a ser amor.' },
+    { src: 'img/foto4.jpg', pie: 'Nosotros ♡', detras: 'Tú y yo, en cualquier dibujo y en cualquier Navidad.' }
   ],
   deseosNavidad: [
     '🎄 Deseo navideño #1: Que nunca nos falten excusas para vernos y reírnos juntos.',
@@ -44,36 +47,20 @@ const crear = (tag, clase = '', texto = '', padre) => {
   return e;
 };
 const torcer = e => e.style.setProperty('--giro', al(-3, 3).toFixed(2) + 'deg');
-const textos = lista => (Array.isArray(lista) ? lista : []).filter(t => typeof t === 'string' && t.trim());
+const textos = lista => (Array.isArray(lista) ? lista : []).filter(t => {
+  const ok = typeof t === 'string' && t.trim();
+  if (!ok) console.warn('Texto vacío en los datos');
+  return ok;
+});
 const pasarA = id => document.querySelectorAll('.escena').forEach(s => s.classList.toggle('fuera', s.id !== id));
 
 /* ===== Persistencia ===== */
 const CLAVE = 'amor-scrapbook-v3';
-const memoria = { leidas: [], cancion: null, fondo: 0, jardin: [], arbol: false };
+const memoria = { leidas: [], cancion: null, fondo: 1, jardin: [], arbol: true, gusta: false };
 try { Object.assign(memoria, JSON.parse(localStorage.getItem(CLAVE))); } catch {}
 if (!Array.isArray(memoria.leidas)) memoria.leidas = [];
 if (!Array.isArray(memoria.jardin)) memoria.jardin = [];
 const guardar = () => { try { localStorage.setItem(CLAVE, JSON.stringify(memoria)); } catch {} };
-
-/* ===== Clima ambiental: nieve, corazones y destellos ===== */
-function iniciarClima() {
-  if (calma) return;
-  const capaClima = $('clima');
-  setInterval(() => {
-    if (document.hidden) return;
-    const r = Math.random();
-    const simbolo = r < 0.25 ? '♡' : (r < 0.45 ? '✦' : '❄');
-    const copo = crear('span', 'copo' + (simbolo === '♡' ? ' corazon' : ''), simbolo, capaClima);
-    copo.style.left = al(0, 100) + 'vw';
-    copo.style.fontSize = al(11, 20) + 'px';
-    copo.style.opacity = al(0.45, 0.9);
-    copo.style.setProperty('--deriva', al(-45, 45) + 'px');
-    const duracion = al(6, 12);
-    copo.style.animationDuration = duracion + 's';
-    setTimeout(() => copo.remove(), duracion * 1000);
-  }, 500);
-}
-iniciarClima();
 
 /* ===== Escena 1: Ramo de lirios dentro de un florero antiguo ===== */
 const lienzo = document.querySelector('#ramo canvas'), g = lienzo.getContext('2d');
@@ -86,7 +73,7 @@ function medir() {
   const d = Math.min(devicePixelRatio, 2);
   lienzo.width = W * d; lienzo.height = H * d;
   g.setTransform(d, 0, 0, d, 0, 0);
-  E = Math.min(W / 380, H / 680);
+  E = Math.min(W / 330, H / 640);
 }
 function hoja(largo, ancho, curva) {
   g.beginPath();
@@ -180,7 +167,7 @@ function pintar(ms) {
   const t = calma ? 9 : (ms - inicio) / 1000;
   g.clearRect(0, 0, W, H);
   g.save();
-  g.translate(W / 2, H * .56);
+  g.translate(W / 2, H * .6);
   g.scale(E, E);
   g.rotate(Math.sin(ms / 1100) * .01);
   const tallos = [[-95, -245, -20], [90, -260, 25], [0, -325, -6], [-50, -165, -30], [55, -160, 28]];
@@ -214,16 +201,19 @@ medir();
 requestAnimationFrame(pintar);
 addEventListener('resize', medir);
 
+
+/* ===== Escena 1: abrir el sobre ===== */
 $('sobre').onclick = () => {
   const sobre = $('sobre');
   if (sobre.classList.contains('abriendo')) return;
   sobre.classList.add('abriendo');
+  bip(520, .15, 'triangle');
   navigator.vibrate?.(30);
   setTimeout(() => { abierto = true; sobre.classList.add('abierto'); corazones(14); }, calma ? 0 : 1700);
 };
-$('seguir').onclick = () => pasarA('tele');
+$('seguir').onclick = () => { bip(440); pasarA('tele'); };
 
-/* ===== Escena 2: Televisor antiguo ===== */
+/* ===== Escena 2: televisor y colgante ===== */
 let audio;
 function bip(frecuencia, dura = .12, tipo = 'sine') {
   try {
@@ -308,15 +298,15 @@ function arrancar() {
   document.querySelector('.aparato').classList.add('encendida');
   const p = document.querySelector('.pantalla');
   p.replaceChildren();
-  const img = crear('img', '', '', p);
-  img.src = 'img/foto2.jpg';
-  Object.assign(img.style, { width: '72%', borderRadius: '10px', border: '2px solid #431d2e' });
-  const texto = crear('p', '', '¡hola, amor! ❤', p);
+  Object.assign(crear('img', '', '', p), { src: 'img/foto2.jpg', alt: 'Nosotros abrigados' });
+  crear('p', '', '¡hola, amor! ❤', p);
+  navigator.vibrate?.([40, 60, 40]);
   bip(660, .3, 'triangle');
-  setTimeout(() => pasarA('bloqueo'), 1900);
+  corazones(10);
+  setTimeout(() => pasarA('bloqueo'), 2400);
 }
 
-/* ===== Tortuga Pixel ===== */
+/* ===== Tortuga pixel (con gorro navideño) ===== */
 const COLOR = { n: '#2b1c22', v: '#8fd07a', o: '#4f9a62', b: '#ffffff', r: '#f28aab', d: '#d4557d' };
 function pixel(filas) {
   const NS = 'http://www.w3.org/2000/svg', s = document.createElementNS(NS, 'svg');
@@ -330,29 +320,92 @@ function pixel(filas) {
   }));
   return s;
 }
+COLOR.R = '#c8355f';
 const TORTU_PIXEL = [
+  '........bb......', '.......RRbb.....', '.....RRRRR......', '....bbbbbbbb....',
   '.....nnnnnn.....', '....nvvvvvvn....', '...nvnvvvvnvn...', '...nvvvvvvvvn...',
   '..nnnrrnnrrnnn..', '.nonrrrrrrrrnon.', 'noonrrrrrrrrnoon', 'noovvrrrrrrvvoon',
   '.nonnnrrrrnnnon.', '..nnvvnddnvvnn..', '...nnnn..nnnn...'];
 
-/* ===== Ventanas y Cuaderno Abierto de Doble Página (tipo Spicetify) ===== */
+/* ===== Globo de la tortuga y avisos ===== */
+let globoReloj;
+function mostrarGlobo(texto) {
+  document.querySelector('.globo')?.remove();
+  const globo = crear('div', 'globo papel-viejo', texto, $('escritorio'));
+  clearTimeout(globoReloj);
+  globoReloj = setTimeout(() => globo.remove(), 6000);
+}
+
+/* ===== Piezas SVG ===== */
+function dibujo(id, clase = '') {
+  const NS = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(NS, 'svg'), uso = document.createElementNS(NS, 'use');
+  uso.setAttribute('href', '#i-' + id);
+  svg.append(uso);
+  if (clase) svg.setAttribute('class', clase);
+  return svg;
+}
+
+/* ===== Constructores de contenido (se usan en ventanas y en las fichas) ===== */
+function polaroid(d, padre) {
+  if (!d?.src || !d?.pie) return console.warn('Dibujo incompleto:', d);
+  const b = crear('button', 'polaroid', '', padre);
+  torcer(b);
+  const giro = crear('span', 'giro', '', b);
+  const frente = crear('span', 'cara frente-foto', '', giro);
+  Object.assign(crear('img', '', '', frente), { src: d.src, alt: d.pie });
+  crear('span', 'pie', d.pie, frente);
+  crear('span', 'cara reverso', d.detras, giro);
+  b.setAttribute('aria-pressed', 'false');
+  b.onclick = () => {
+    b.setAttribute('aria-pressed', b.classList.toggle('volteada'));
+    bip(520, .08);
+    navigator.vibrate?.(15);
+  };
+}
+let deseo = 0;
+function botonDeseo(padre) {
+  const b = crear('button', 'regalo-navidad', '', padre);
+  crear('span', '', '🎁 Deseo Navideño', b);
+  const texto = crear('small', '', 'toca para abrir uno', b);
+  b.onclick = () => {
+    texto.textContent = DATOS.deseosNavidad[deseo++ % DATOS.deseosNavidad.length].replace(/^.*?: /, '');
+    corazones(12);
+    bip(680, .14, 'triangle');
+    navigator.vibrate?.(25);
+  };
+}
+function cajasTiempo(padre, clase) {
+  const cajas = crear('div', 'cajas ' + clase, '', padre);
+  ['días', 'horas', 'min', 'seg'].forEach(t => {
+    const d = crear('div', '', '', cajas);
+    crear('b', '', '0', d);
+    crear('small', '', t, d);
+  });
+}
+
+/* ===== Ventanas flotantes ===== */
 const RECUERDOS = {
   carta: {
-    titulo: 'carta para ti',
+    titulo: 'carta para ti ♡',
     llenar(c) {
-      textos(DATOS.carta).forEach(t => crear('p', '', t, c));
+      /* libro abierto: carta a la izquierda, casete a la derecha */
+      const izq = crear('div', 'hoja-izq', '', c);
+      textos(DATOS.carta).forEach(t => crear('p', '', t, izq));
+      const der = crear('div', 'hoja-der', '', c);
+      der.append(dibujo('casete', 'casete-grande'));
+      crear('p', '', 'Lista de reproducción:', der);
+      const ol = crear('ol', '', '', der);
+      Reproductor.lista.forEach(x => crear('button', '', '▶ ' + x.titulo, crear('li', '', '', ol)).onclick = () => { abrir('mixtape'); renderCancion(x.id); });
+      der.append(dibujo('lirio', 'flor-libro'));
     }
   },
   mixtape: {
-    titulo: 'nuestro libro de canciones (toca una estrofa para adelantar)',
+    titulo: '♫ Mixtape ♡',
     llenar(c) {
-      c.classList.add('libro-spicetify');
-      const izq = crear('div', 'pagina-izq', '', c);
-      const der = crear('div', 'pagina-der', '', c);
-
-      // Página izquierda: Casete + Video + Lista
+      const izq = crear('div', 'col-video', '', c);
       const casete = crear('div', 'casete', '', izq);
-      crear('div', 'etiqueta-casete', DATA_BASE.tema.notaCasete, casete);
+      crear('div', 'etiqueta-casete', 'nuestras canciones ❀', casete);
       const carretes = crear('div', 'carretes', '', casete);
       crear('i', '', '', carretes); crear('i', '', '', carretes);
       crear('div', 'reproductor', '', izq);
@@ -361,22 +414,20 @@ const RECUERDOS = {
       [['⏮', 'Anterior', 'anterior', ''], ['▶', 'Reproducir o pausar', 'alternar', 'play'], ['⏭', 'Siguiente', 'siguiente', '']].forEach(([icono, nombre, accion, clase]) => {
         const b = crear('button', 'boton ' + clase, icono, mandos);
         b.setAttribute('aria-label', nombre);
-        b.onclick = () => Reproductor[accion]();
+        b.onclick = () => { bip(500, .06); Reproductor[accion](); };
       });
       crear('p', 'aviso', '', izq);
-      const lista = crear('ol', 'pistas', '', izq);
+      const centro = crear('div', 'col-lista', '', c);
+      const lista = crear('ol', 'pistas', '', centro);
       Reproductor.lista.forEach(cancion => {
         const b = crear('button', 'pista', cancion.titulo, crear('li', '', '', lista));
         crear('small', '', cancion.artista, b);
-        b.onclick = () => renderCancion(cancion.id);
+        b.onclick = () => { bip(560, .07); renderCancion(cancion.id); };
       });
-
-      // Página derecha: Letra sincronizada en vivo
-      const head = crear('div', 'encabezado-letra', '', der);
-      crear('span', '', '♪ Letra sincronizada', head);
-      crear('small', '', 'toca un verso', head);
+      crear('p', 'nota-casete', DATA_BASE.tema.notaCasete, centro);
+      const der = crear('div', 'col-letra', '', c);
+      crear('h3', '', 'Mensajes sincronizados ♫', der);
       crear('div', 'letra-sync', '', der);
-
       Reproductor.raiz = c;
       Reproductor.i = Math.max(0, Reproductor.lista.findIndex(x => x.id === memoria.cancion));
       pintarVersos(Reproductor.lista[Reproductor.i]);
@@ -384,28 +435,17 @@ const RECUERDOS = {
     }
   },
   dibujos: {
-    titulo: 'nuestros dibujos',
+    titulo: 'galería ♡ (toca una foto)',
     llenar(c) {
       const galeria = crear('div', 'galeria', '', c);
-      DATOS.dibujos.forEach(d => {
-        const fig = crear('figure', 'polaroid', '', galeria);
-        torcer(fig);
-        const img = crear('img', '', '', fig);
-        img.src = d.src;
-        img.alt = d.pie;
-        crear('figcaption', '', d.pie + ' (tócame)', fig);
-        crear('div', 'reverso', d.detras, fig);
-        fig.onclick = () => {
-          fig.classList.toggle('volteada');
-          bip(520, .08);
-        };
-      });
+      DATOS.dibujos.forEach(d => polaroid(d, galeria));
     }
   },
   notitas: {
     titulo: 'tablero de notitas',
     llenar(c) {
-      const tablero = crear('div', 'tablero', '', c);
+      const encaje = crear('div', 'encaje', '', c);
+      const tablero = crear('div', 'tablero', '', encaje);
       textos(DATOS.notitas).forEach((t, i) => {
         const leida = memoria.leidas.includes(i);
         const n = crear('button', 'nota' + (leida ? ' leida' : ''), leida ? t : '♡', tablero);
@@ -414,28 +454,20 @@ const RECUERDOS = {
           n.textContent = t;
           n.classList.add('leida');
           if (!memoria.leidas.includes(i)) { memoria.leidas.push(i); guardar(); }
+          bip(600, .08);
           corazones(6);
         };
       });
-      const regalo = crear('button', 'regalo-navidad', '🎁 Toca para abrir un deseo de Navidad', c);
-      let idxDeseo = 0;
-      regalo.onclick = () => {
-        regalo.textContent = DATOS.deseosNavidad[idxDeseo % DATOS.deseosNavidad.length];
-        idxDeseo++;
-        corazones(12);
-        bip(680, .14, 'triangle');
-      };
+      botonDeseo(c);
     }
   },
   contador: {
-    titulo: 'desde el 15 de noviembre',
+    titulo: 'contador ☆',
     llenar(c) {
-      const cajas = crear('div', 'cajas', '', c);
-      ['días', 'horas', 'min', 'seg'].forEach(t => {
-        const d = crear('div', '', '', cajas);
-        crear('b', '', '0', d);
-        crear('small', '', t, d);
-      });
+      crear('h3', '', 'juntos desde el 15 de noviembre', c);
+      cajasTiempo(c, 'juntos');
+      crear('h3', '', 'faltan para Navidad 🎄', c);
+      cajasTiempo(c, 'navidad');
       crear('p', '', 'y cada segundo cuenta ♡', c);
       tic();
     }
@@ -444,22 +476,22 @@ const RECUERDOS = {
 
 let capa = 20;
 const cerrarTodo = () => document.querySelectorAll('.ventana').forEach(v => v.hidden = true);
-function abrir(nombre) {
+
+/* Crea la ventana una sola vez (queda oculta al cerrar: la música sigue) */
+function construir(nombre) {
   const dato = RECUERDOS[nombre];
-  if (!dato) return;
-  cerrarTodo();
-  let v = $('v-' + nombre);
-  if (v) { v.hidden = false; return; }
-  v = crear('article', `ventana v-${nombre}`, '', $('escritorio'));
+  const v = crear('article', `ventana v-${nombre}`, '', $('escritorio'));
   v.id = 'v-' + nombre;
+  v.hidden = true;
   v.setAttribute('role', 'dialog');
   v.setAttribute('aria-label', dato.titulo);
   const barra = crear('header', 'titulo', '', v);
   crear('h2', '', dato.titulo, barra);
   const cerrar = crear('button', '', '✕', barra);
-  cerrar.onclick = () => v.hidden = true;
+  cerrar.setAttribute('aria-label', 'Cerrar');
+  cerrar.onclick = () => { v.hidden = true; bip(330, .08); };
   dato.llenar(crear('div', 'cuerpo', '', v));
-
+  /* arrastre desde la barra */
   let desde = null, dx = 0, dy = 0;
   barra.onpointerdown = e => { if (e.target === cerrar) return; barra.setPointerCapture(e.pointerId); desde = { x: e.clientX - dx, y: e.clientY - dy }; };
   barra.onpointermove = e => {
@@ -469,57 +501,96 @@ function abrir(nombre) {
     v.style.translate = `${dx}px ${dy}px`;
   };
   barra.onpointerup = barra.onpointercancel = () => desde = null;
-  v.style.zIndex = ++capa;
+  return v;
 }
+function abrir(nombre) {
+  if (!RECUERDOS[nombre]) return console.warn('No existe:', nombre);
+  cerrarTodo();
+  const v = $('v-' + nombre) || construir(nombre);
+  v.hidden = false;
+  v.style.zIndex = ++capa;
+  $('menu').hidden = true;
+  bip(620, .1, 'triangle');
+}
+/* El mini reproductor puede sonar sin que ella haya abierto el mixtape */
+function crearMixtapeOculto() { return construir('mixtape').querySelector('.reproductor'); }
 
-/* ===== Estante de 4 recuerdos ===== */
-[['carta', 'carta'], ['mixtape', 'mixtape'], ['dibujos', 'dibujos'], ['notas', 'notitas']].forEach(([icono, texto]) => {
-  const b = crear('button', 'app', '', $('estante'));
-  const NS = 'http://www.w3.org/2000/svg';
-  const svg = document.createElementNS(NS, 'svg'), uso = document.createElementNS(NS, 'use');
-  uso.setAttribute('href', '#i-' + icono);
-  svg.append(uso);
-  b.append(svg);
-  crear('span', '', texto, b);
-  b.onclick = () => abrir(texto);
+/* ===== Navegación: barra, menú del celular y estante ===== */
+const SECCIONES = [
+  ['carta', 'carta', 'Carta', 'carta'], ['mixtape', 'casete', 'Mixtape', 'casete'], ['dibujos', 'dibujos', 'Galería', 'dibujos'],
+  ['notitas', 'notas', 'Notitas', 'notitas'], ['contador', 'estrella', 'Contador', 'contador']
+];
+SECCIONES.forEach(([nombre, icono, largo, corto]) => {
+  [$('barra'), $('menu'), $('estante')].forEach(destino => {
+    const b = crear('button', 'app', '', destino);
+    b.append(dibujo(icono));
+    crear('span', '', destino === $('estante') ? corto : largo, b);
+    b.onclick = () => abrir(nombre);
+  });
 });
+$('hamburguesa').onclick = () => { $('menu').hidden = !$('menu').hidden; bip(480, .07); };
 
-/* ===== Árbol de Navidad interactivo ===== */
+/* ===== Fichas del escritorio grande ===== */
+const fichas = $('fichas');
+DATOS.dibujos.slice(0, 2).forEach(d => polaroid(d, fichas));
+const lista = crear('div', 'ficha rosa', '', fichas);
+crear('h3', '', 'Notitas ♡', lista);
+textos(DATOS.notitas).slice(0, 3).forEach(t => crear('p', '', '✓ ' + t.replace(/^.*?: /, ''), lista));
+crear('button', 'ver', 'ver todas', lista).onclick = () => abrir('notitas');
+botonDeseo(fichas);
+const falta = crear('div', 'ficha', '', fichas);
+crear('h3', '', 'Faltan para Navidad…', falta);
+cajasTiempo(falta, 'navidad');
+const previa = crear('button', 'previa papel-viejo', '', $('escritorio'));
+crear('h3', '', 'Carta para ti ♡', previa);
+crear('p', '', `${DATOS.carta[0]} ${DATOS.carta[1].slice(0, 68)}…`, previa);
+crear('i', 'lacre', '❤', previa);
+previa.onclick = () => abrir('carta');
+
+/* ===== Árbol de Navidad ===== */
 const arbol = $('arbol-navidad');
-if (memoria.arbol) arbol.classList.add('encendido');
-arbol.onclick = e => {
-  e.stopPropagation();
+arbol.classList.toggle('encendido', memoria.arbol);
+arbol.onclick = () => {
   const encendido = arbol.classList.toggle('encendido');
   memoria.arbol = encendido;
   guardar();
-  bip(encendido ? 740 : 440, .18, 'triangle');
+  [523, 659, 784].forEach((f, i) => setTimeout(() => bip(encendido ? f : f / 2, .18, 'triangle'), i * 90));
+  navigator.vibrate?.(25);
   corazones(encendido ? 14 : 4);
-  mostrarGlobo(encendido ? '✨ ¡Arbolito encendido para nuestra Navidad juntos! 🎄' : '🎄 Luces apagadas (tócalo para volver a encenderlas)');
+  mostrarGlobo(encendido ? '✨ ¡Arbolito encendido para nuestra Navidad juntos! 🎄' : '🎄 Luces apagadas (tócalo para encenderlas)');
 };
 
-/* ===== Contador ===== */
+/* ===== Contador y cuenta regresiva ===== */
+const partir = ms => [ms / 864e5, ms / 36e5 % 24, ms / 6e4 % 60, ms / 1e3 % 60].map(Math.floor);
 function tic() {
-  const t = Math.max(0, Date.now() - new Date(DATOS.desde));
-  const partes = [t / 864e5, t / 36e5 % 24, t / 6e4 % 60, t / 1e3 % 60].map(Math.floor);
-  $('contador').querySelector('b').textContent = partes[0];
-  document.querySelectorAll('.cajas b').forEach((b, i) => b.textContent = partes[i]);
+  const juntos = partir(Math.max(0, Date.now() - new Date(DATOS.desde)));
+  let navidad = new Date(`${new Date().getFullYear()}-12-25T00:00:00-05:00`);
+  if (Date.now() > +navidad + 864e5) navidad = new Date(`${new Date().getFullYear() + 1}-12-25T00:00:00-05:00`);
+  const faltan = partir(Math.max(0, navidad - Date.now()));
+  $('contador').querySelector('b').textContent = juntos[0];
+  document.querySelectorAll('.cajas').forEach(caja => caja.querySelectorAll('b').forEach((b, i) => b.textContent = (caja.classList.contains('navidad') ? faltan : juntos)[i]));
 }
 $('contador').onclick = () => abrir('contador');
 
-/* ===== Cielo ===== */
+/* ===== Cielo: día, atardecer, noche ===== */
 const FONDOS = ['dia', 'atardecer', 'noche'];
-const ponerFondo = n => { memoria.fondo = n % FONDOS.length; $('escritorio').dataset.fondo = FONDOS[memoria.fondo]; guardar(); };
-ponerFondo(Number(memoria.fondo) || 0);
-$('astro').onclick = () => ponerFondo(memoria.fondo + 1);
+function ponerFondo(n) {
+  memoria.fondo = ((n % 3) + 3) % 3;
+  $('escritorio').dataset.fondo = FONDOS[memoria.fondo];
+  document.querySelectorAll('[data-cielo]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.cielo === memoria.fondo));
+  Paisaje.pintar(memoria.fondo);
+  guardar();
+}
+ponerFondo(Number.isFinite(memoria.fondo) ? memoria.fondo : 1);
+$('astro').onclick = () => { bip(700, .12); ponerFondo(memoria.fondo + 1); };
+document.querySelectorAll('[data-cielo]').forEach(b => b.onclick = () => { bip(700, .12); ponerFondo(+b.dataset.cielo); });
+let espera;
+addEventListener('resize', () => { clearTimeout(espera); espera = setTimeout(() => Paisaje.pintar(memoria.fondo), 200); });
 
-/* ===== Jardín ===== */
+/* ===== Jardín: cada toque en el pasto planta un lirio ===== */
 function brotar({ x, y }) {
   if (!Number.isFinite(x) || !Number.isFinite(y)) return;
-  const NS = 'http://www.w3.org/2000/svg';
-  const flor = document.createElementNS(NS, 'svg'), uso = document.createElementNS(NS, 'use');
-  uso.setAttribute('href', '#i-lirio');
-  flor.append(uso);
-  flor.setAttribute('class', 'brote');
+  const flor = dibujo('lirio', 'brote');
   flor.style.left = x + '%';
   flor.style.top = y + '%';
   flor.style.setProperty('--tam', al(.65, 1.1).toFixed(2));
@@ -528,28 +599,90 @@ function brotar({ x, y }) {
 }
 memoria.jardin.forEach(brotar);
 $('escritorio').addEventListener('click', e => {
-  if (e.target.closest('button, .ventana') || e.clientY < innerHeight * .68) return;
+  if (!e.target.closest('#menu, #hamburguesa')) $('menu').hidden = true;
+  if (e.target !== $('paisaje') || e.clientY < innerHeight * .6) return;
   const lugar = { x: +(e.clientX / innerWidth * 100).toFixed(1), y: +(e.clientY / innerHeight * 100).toFixed(1) };
   memoria.jardin.push(lugar);
   if (memoria.jardin.length > 40) memoria.jardin.shift();
   brotar(lugar);
   guardar();
+  bip(880, .09, 'triangle');
   navigator.vibrate?.(15);
   const n = memoria.jardin.length;
   document.querySelector('.consejo').textContent = n === 1 ? 'tu primer lirio navideño ♡' : `ya hay ${n} lirios en tu jardín ♡`;
 });
+addEventListener('keydown', e => { if (e.key === 'Escape') cerrarTodo(); });
 
 /* ===== Mini reproductor ===== */
 const mini = $('mini');
+const reloj_ = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
 Reproductor.alCambiar = c => {
-  mini.hidden = !c;
-  if (!c) return;
-  mini.querySelector('.nombre').textContent = `♪ ${c.titulo}`;
+  mini.querySelector('.nombre').textContent = c.titulo;
+  mini.querySelector('.artista').textContent = c.artista;
   mini.querySelector('[data-accion="alternar"]').textContent = Reproductor.sonando ? '⏸' : '▶';
-  if (memoria.cancion !== c.id) { memoria.cancion = c.id; guardar(); }
+  mini.querySelector('[data-accion="mezclar"]').setAttribute('aria-pressed', Reproductor.azar);
+  mini.classList.toggle('sonando', Reproductor.sonando);
+  if (Reproductor.video && memoria.cancion !== c.id) { memoria.cancion = c.id; guardar(); }
 };
-mini.querySelector('.nombre').onclick = () => abrir('mixtape');
-mini.querySelectorAll('[data-accion]').forEach(b => b.onclick = () => Reproductor[b.dataset.accion]());
+Reproductor.alAvanzar = (s, total) => {
+  mini.querySelector('.progreso i').style.width = total ? Math.min(100, s / total * 100) + '%' : '0';
+  mini.querySelector('.tiempo').textContent = `${reloj_(s)} / ${reloj_(total)}`;
+};
+Reproductor.i = Math.max(0, Reproductor.lista.findIndex(x => x.id === memoria.cancion));
+Reproductor.alCambiar(Reproductor.lista[Reproductor.i]);
+mini.querySelectorAll('[data-accion]').forEach(b => b.onclick = () => {
+  bip(500, .06);
+  /* la primera vez se abre el mixtape para que el video esté a la vista */
+  if (!Reproductor.video && b.dataset.accion !== 'mezclar') abrir('mixtape');
+  Reproductor[b.dataset.accion]();
+});
+mini.querySelector('.portada').onclick = mini.querySelector('.datos').onclick = () => abrir('mixtape');
+mini.querySelector('.progreso').onclick = e => {
+  const r = e.currentTarget.getBoundingClientRect();
+  if (Reproductor.total) Reproductor.irASegundo((e.clientX - r.left) / r.width * Reproductor.total);
+};
+const gusta = mini.querySelector('.gusta');
+const marcarGusta = () => { gusta.textContent = memoria.gusta ? '❤' : '♡'; gusta.setAttribute('aria-pressed', memoria.gusta); };
+marcarGusta();
+gusta.onclick = () => { memoria.gusta = !memoria.gusta; marcarGusta(); guardar(); bip(780, .1); if (memoria.gusta) corazones(10); };
+
+/* ===== Clima: nieve y corazones en un lienzo. Tocar un copo lo vuelve corazón ===== */
+const cielo = $('clima').getContext('2d');
+let copos = [];
+function medirClima() {
+  const d = Math.min(devicePixelRatio, 2);
+  $('clima').width = innerWidth * d; $('clima').height = innerHeight * d;
+  cielo.setTransform(d, 0, 0, d, 0, 0);
+  copos = Array.from({ length: Math.min(70, Math.round(innerWidth / 14)) }, () => nuevoCopo(al(0, innerHeight)));
+}
+function nuevoCopo(y = -20) {
+  return { x: al(0, innerWidth), y, t: al(9, 18), v: al(.25, .8), fase: al(0, 6), corazon: Math.random() < .12 };
+}
+function nevar(ms) {
+  cielo.clearRect(0, 0, innerWidth, innerHeight);
+  cielo.textAlign = 'center';
+  copos.forEach((c, i) => {
+    c.y += c.v;
+    c.x += Math.sin(ms / 1400 + c.fase) * .35;
+    cielo.font = `${c.t}px serif`;
+    cielo.fillStyle = c.corazon ? '#f06e9ccc' : '#ffffffdd';
+    cielo.shadowColor = '#6b234266'; cielo.shadowBlur = 3;
+    cielo.fillText(c.corazon ? '♥' : '❄', c.x, c.y);
+    if (c.y > innerHeight + 20) copos[i] = nuevoCopo();
+  });
+  requestAnimationFrame(nevar);
+}
+if (!calma) { medirClima(); requestAnimationFrame(nevar); addEventListener('resize', medirClima); }
+addEventListener('pointerdown', e => {
+  const c = copos.find(c => !c.corazon && Math.hypot(c.x - e.clientX, c.y - c.t / 3 - e.clientY) < 22);
+  if (!c) return;
+  c.corazon = true; c.t = 26;
+  bip(940, .12, 'triangle');
+  navigator.vibrate?.(10);
+});
+
+/* Bip suave en los botones que no tienen sonido propio */
+document.addEventListener('click', e => { if (e.target.closest('.dedica .boton, .perilla, .ver, .previa')) bip(500, .06); });
 
 /* ===== Teclado de clave ===== */
 let escrito = '', fallos = 0;
@@ -565,7 +698,8 @@ function teclear(t) {
     if (escrito === DATOS.clave) {
       pasarA('escritorio');
       corazones(28);
-      setTimeout(() => abrir('carta'), 1200);
+      if (innerWidth > 900) mostrarGlobo(DATA_BASE.tema.frase);
+      else setTimeout(() => abrir('carta'), 1500);
       return;
     }
     const tarjeta = document.querySelector('.libreta');
@@ -593,27 +727,28 @@ function corazones(n) {
   }
 }
 
-/* ===== Reloj ===== */
+/* ===== Reloj y fecha ===== */
 const formato = new Intl.DateTimeFormat('es-PE', { hour: '2-digit', minute: '2-digit', hour12: false });
-const reloj = () => $('hora').textContent = formato.format(new Date());
+const fecha = new Intl.DateTimeFormat('es-PE', { weekday: 'long', day: 'numeric', month: 'long' });
+function reloj() {
+  $('hora').textContent = formato.format(new Date()) + ' ♡';
+  $('dia').textContent = fecha.format(new Date());
+  tic();
+}
 reloj();
 setInterval(reloj, 1000);
-tic();
-setInterval(tic, 1000);
 
-/* ===== Tortuga y globos ===== */
-let globoReloj;
-function mostrarGlobo(texto) {
-  document.querySelector('.globo')?.remove();
-  const globo = crear('div', 'globo', texto, $('escritorio'));
-  clearTimeout(globoReloj);
-  globoReloj = setTimeout(() => globo.remove(), 5000);
-}
+/* ===== Tortuga con gorro de Navidad ===== */
 const tortuga = crear('button', '', '', $('escritorio'));
 tortuga.id = 'tortuga';
 tortuga.setAttribute('aria-label', 'Tortuguita');
 tortuga.append(pixel(TORTU_PIXEL));
+crear('i', 'globito', '♥', tortuga);
+const FRASES = [DATA_BASE.tema.frase, 'Debajo del árbol quiero un abrazo tuyo. 🎁', 'Traje mi gorrito para pasar contigo la Navidad. 🎅', 'Lento pero seguro: cada día te quiero más. ♡'];
+let frase = 0;
 tortuga.onclick = () => {
-  mostrarGlobo(DATA_BASE.tema.frase);
+  mostrarGlobo(FRASES[frase++ % FRASES.length]);
+  bip(560, .14, 'triangle');
+  navigator.vibrate?.(20);
   corazones(8);
 };

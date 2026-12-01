@@ -3,129 +3,110 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Nuestro Rincón — Para ti, amor ♡</title>
+  <meta name="theme-color" content="#f6c9d8">
+  <title>Nuestro Rincón ♡</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23b83256' d='M16 29C-6 15 6-4 16 9 26-4 38 15 16 29Z'/%3E%3C/svg%3E">
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=VT323&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <!-- Ilustraciones SVG estilo tinta y acuarela -->
+  <!-- Ilustraciones propias en tinta y acuarela, reutilizables con <use> -->
   <svg class="oculto" aria-hidden="true">
-    <symbol id="i-carta" viewBox="0 0 64 64">
-      <path fill="#f5e3c8" stroke="#4a2334" stroke-width="2" d="M6 16q26-3 52 1l-1 32q-25 3-50 0Z"/>
-      <path fill="none" stroke="#4a2334" stroke-width="2" d="M7 17q16 17 25 18 9-1 25-17"/>
-      <circle cx="32" cy="34" r="6" fill="#b83256" stroke="#4a2334" stroke-width="1.5"/>
-    </symbol>
-    <symbol id="i-mixtape" viewBox="0 0 64 64">
-      <rect x="5" y="14" width="54" height="36" rx="5" fill="#d9a7b8" stroke="#4a2334" stroke-width="2"/>
-      <rect x="11" y="20" width="42" height="17" rx="2" fill="#fbf0e0" stroke="#4a2334" stroke-width="1.5"/>
-      <circle cx="22" cy="29" r="5" fill="#8c3b58" stroke="#4a2334" stroke-width="1.5"/>
-      <circle cx="42" cy="29" r="5" fill="#8c3b58" stroke="#4a2334" stroke-width="1.5"/>
-      <path fill="none" stroke="#4a2334" stroke-width="2" d="M16 50l4-7h24l4 7"/>
-    </symbol>
-    <symbol id="i-dibujos" viewBox="0 0 64 64">
-      <rect x="10" y="9" width="44" height="46" rx="4" fill="#fbf0e0" stroke="#4a2334" stroke-width="2" transform="rotate(-4 32 32)"/>
-      <rect x="15" y="14" width="34" height="27" fill="#eec0cf" stroke="#4a2334" stroke-width="1.5" transform="rotate(-4 32 32)"/>
-      <path fill="#b83256" d="M32 33c-8-5-5-11 0-6 5-5 8 1 0 6Z"/>
-    </symbol>
-    <symbol id="i-notas" viewBox="0 0 64 64">
-      <path fill="#f7deb0" stroke="#4a2334" stroke-width="2" d="M11 10l43 2-2 30-12 13-30-2Z"/>
-      <path fill="#dfc088" stroke="#4a2334" stroke-width="1.5" d="M40 55l1-13 11 0Z"/>
-      <path fill="none" stroke="#4a2334" stroke-width="2" d="M20 24h25M20 33h24M20 42h13"/>
-    </symbol>
     <symbol id="i-lirio" viewBox="0 0 60 90">
       <path fill="none" stroke="#5d7540" stroke-width="2.2" d="M30 88q-5-30 0-52"/>
-      <path fill="#95ad6b" stroke="#4a2334" stroke-width="1.8" d="M29 78Q8 72 6 50q20 6 23 28ZM31 66q18-4 22-24-19 4-22 24Z"/>
-      <g fill="#f2a2bc" stroke="#4a2334" stroke-width="1.8">
-        <path d="M30 38Q16 22 30 3q14 19 0 35Z"/>
-        <path d="M30 38Q8 40 3 20q22-3 27 18Z"/>
-        <path d="M30 38q22 2 27-18-22-3-27 18Z"/>
-      </g>
-      <path fill="none" stroke="#c98a2c" stroke-width="1.6" d="M30 36l-7-17M30 36l8-15M30 36l1-22"/>
+      <path fill="#95ad6b" stroke="#4a2334" stroke-width="1.4" d="M29 78Q8 72 6 50q20 6 23 28ZM31 66q18-4 22-24-19 4-22 24Z"/>
+      <g fill="#f4a9c2" stroke="#8c3b58" stroke-width="1.3"><path d="M30 38Q16 22 30 3q14 19 0 35Z"/><path d="M30 38Q8 40 3 20q22-3 27 18Z"/><path d="M30 38q22 2 27-18-22-3-27 18Z"/><path fill="#fbe3ea" d="M30 38Q14 36 14 16q17 5 16 22ZM30 38q16-2 16-22-17 5-16 22Z"/></g>
+      <path fill="none" stroke="#c98a2c" stroke-width="1.4" d="M30 36l-8-19M30 36l9-17M30 36l1-24"/>
     </symbol>
+    <symbol id="i-lavanda" viewBox="0 0 40 120">
+      <path fill="none" stroke="#6d7f4e" stroke-width="2" d="M20 118Q16 70 20 12M19 90Q8 76 5 60M19 100q12-12 15-30"/>
+      <g fill="#9d82c0" stroke="#4a2a66" stroke-width=".8"><ellipse cx="20" cy="9" rx="4" ry="7"/><ellipse cx="14" cy="19" rx="4" ry="7" transform="rotate(-30 14 19)"/><ellipse cx="26" cy="21" rx="4" ry="7" transform="rotate(30 26 21)"/><ellipse cx="13" cy="33" rx="4" ry="7" transform="rotate(-32 13 33)"/><ellipse cx="27" cy="35" rx="4" ry="7" transform="rotate(32 27 35)"/><ellipse cx="14" cy="47" rx="4" ry="6" transform="rotate(-30 14 47)"/><ellipse cx="26" cy="49" rx="4" ry="6" transform="rotate(30 26 49)"/></g>
+    </symbol>
+    <symbol id="i-ramita" viewBox="0 0 90 90">
+      <path fill="none" stroke="#7a4a3a" stroke-width="2.2" d="M4 86Q34 60 52 40T84 8M36 58q2-18-8-30M56 36q18 0 28 10"/>
+      <g fill="#f2b3c6" stroke="#a8526f" stroke-width="1"><circle cx="28" cy="26" r="7"/><circle cx="84" cy="10" r="6"/><circle cx="84" cy="47" r="7"/><circle cx="50" cy="42" r="6"/><circle cx="68" cy="22" r="5"/></g>
+      <g fill="#f7d694"><circle cx="28" cy="26" r="2"/><circle cx="84" cy="47" r="2"/><circle cx="50" cy="42" r="2"/></g>
+    </symbol>
+    <symbol id="i-carta" viewBox="0 0 64 64">
+      <path fill="#fbeedb" stroke="#4a2334" stroke-width="2" d="M5 15q27-3 54 1l-1 34q-26 3-52 0Z"/><path fill="none" stroke="#4a2334" stroke-width="1.6" d="M6 16q16 18 26 19 10-1 26-18M7 49l17-20M57 49 40 29"/>
+      <circle cx="32" cy="34" r="8" fill="#a82a50" stroke="#4a2334" stroke-width="1.2"/><path fill="#f9c9d6" d="M32 39c-7-4-4-9 0-5 4-4 7 1 0 5Z"/>
+    </symbol>
+    <symbol id="i-casete" viewBox="0 0 64 64">
+      <rect x="4" y="14" width="56" height="38" rx="5" fill="#c9a6d4" stroke="#4a2334" stroke-width="2"/><rect x="10" y="19" width="44" height="22" rx="3" fill="#fbf0e0" stroke="#4a2334" stroke-width="1.4"/>
+      <path stroke="#e58aa8" stroke-width="3" d="M11 23h42"/><circle cx="22" cy="32" r="5" fill="#6d3a55"/><circle cx="42" cy="32" r="5" fill="#6d3a55"/><circle cx="22" cy="32" r="1.8" fill="#fbf0e0"/><circle cx="42" cy="32" r="1.8" fill="#fbf0e0"/><path fill="none" stroke="#4a2334" stroke-width="1.6" d="M16 52l4-8h24l4 8"/>
+    </symbol>
+    <symbol id="i-dibujos" viewBox="0 0 64 64">
+      <g stroke="#4a2334" stroke-width="1.6"><path fill="#fff9ef" d="M6 17l34-8 9 39-34 8Z"/><path fill="#fff9ef" d="M20 8l39 5-5 41-39-5Z"/><path fill="#f2bfd0" d="M24 13l30 4-3 25-30-4Z"/></g><path fill="#b83256" d="M37 36c-12-7-6-15 0-8 6-7 12 2 0 8Z"/>
+    </symbol>
+    <symbol id="i-notas" viewBox="0 0 64 64">
+      <rect x="12" y="7" width="42" height="50" rx="5" fill="#8a5236" stroke="#3b1c14" stroke-width="2"/><rect x="17" y="10" width="34" height="44" rx="2" fill="#fbeedb"/><path stroke="#b98d78" stroke-width="1.6" d="M22 21h24M22 29h24M22 37h18"/>
+      <g fill="none" stroke="#d9b36a" stroke-width="2.4"><path d="M8 15h10M8 26h10M8 37h10M8 48h10"/></g><path fill="#b83256" d="M43 49c-8-5-4-10 0-6 4-4 8 1 0 6Z"/>
+    </symbol>
+    <symbol id="i-estrella" viewBox="0 0 64 64"><path fill="#f6c96a" stroke="#8a5a18" stroke-width="2" stroke-linejoin="round" d="M32 5l8 18 19 2-14 13 4 20-17-10-17 10 4-20L5 25l19-2Z"/><path fill="#fde3a4" d="M32 13l5 13 12 1-17 7Z"/></symbol>
     <symbol id="i-arbol" viewBox="0 0 120 150">
-      <rect x="51" y="122" width="18" height="22" rx="3" fill="#6b3d30" stroke="#3b1d28" stroke-width="2"/>
-      <path fill="#4f6e57" stroke="#3b1d28" stroke-width="2" d="M60 18 L18 68 L36 68 L14 98 L34 98 L10 125 L110 125 L86 98 L106 98 L84 68 L102 68 Z"/>
-      <path fill="#678a70" d="M60 22 L34 68 L48 68 L30 98 L46 98 L28 123 L92 123 L74 98 L90 98 L72 68 L86 68 Z"/>
-      <path fill="none" stroke="#f7d694" stroke-width="2" stroke-dasharray="3 3" d="M38 62 Q60 72 82 62 M28 92 Q60 105 92 92 M20 118 Q60 132 100 118"/>
-      <polygon fill="#ffd770" stroke="#7a4e18" stroke-width="1.8" points="60,4 64,13 74,14 66,20 69,30 60,24 51,30 54,20 46,14 56,13"/>
-      <circle class="esfera e1" cx="46" cy="54" r="4.5" fill="#f279a1"/>
-      <circle class="esfera e2" cx="72" cy="58" r="4.5" fill="#ffe08c"/>
-      <circle class="esfera e3" cx="38" cy="85" r="5" fill="#ffe08c"/>
-      <circle class="esfera e4" cx="62" cy="82" r="4.5" fill="#ff9ebb"/>
-      <circle class="esfera e5" cx="82" cy="88" r="5" fill="#d9487a"/>
-      <circle class="esfera e6" cx="32" cy="112" r="5" fill="#ff9ebb"/>
-      <circle class="esfera e7" cx="56" cy="110" r="5" fill="#ffe08c"/>
-      <circle class="esfera e8" cx="84" cy="113" r="5" fill="#f279a1"/>
+      <path fill="#a8623a" stroke="#3b1d28" stroke-width="2" d="M44 128h32l-4 18H48Z"/>
+      <path fill="#3f6450" stroke="#2b3d33" stroke-width="2" stroke-linejoin="round" d="M60 18Q50 44 24 62q12 2 18-1-8 22-28 36 15 3 24-1-10 20-30 32 26 8 52-2 26 10 52 2-20-12-30-32 9 4 24 1-20-14-28-36 6 3 18 1-26-18-36-44Z"/>
+      <path fill="#5c836a" opacity=".8" d="M60 24Q50 48 36 58l14-3q-6 20-22 34l22-4q-9 18-26 34 20 3 36-5Z"/>
+      <path fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".85" d="M26 63q10 1 16-3M17 97q12 2 20-2M11 129q20 5 40-2M94 63q-10 1-16-3M103 97q-12 2-20-2M109 129q-20 5-40-2"/>
+      <path fill="none" stroke="#f2cf7a" stroke-width="2" d="M40 52q20 12 42 2M30 86q28 18 62 2M18 118q40 22 86 0"/>
+      <path fill="#ffd770" stroke="#7a4e18" stroke-width="1.6" d="M60 2l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1Z"/>
+      <g stroke="#3b1d28" stroke-width=".8"><circle class="esfera e1" cx="48" cy="52" r="4.5" fill="#f279a1"/><circle class="esfera e2" cx="72" cy="55" r="4.5" fill="#ffe08c"/><circle class="esfera e3" cx="38" cy="88" r="5" fill="#ffe08c"/><circle class="esfera e4" cx="62" cy="92" r="4.5" fill="#ff9ebb"/><circle class="esfera e5" cx="84" cy="86" r="5" fill="#c8355f"/><circle class="esfera e6" cx="30" cy="122" r="5" fill="#c8355f"/><circle class="esfera e7" cx="58" cy="128" r="5" fill="#ffe08c"/><circle class="esfera e8" cx="90" cy="121" r="5" fill="#f279a1"/></g>
     </symbol>
-    <symbol id="i-ave" viewBox="0 0 40 20">
-      <path fill="none" stroke="#5c2d42" stroke-width="2.2" stroke-linecap="round" d="M2 12 Q11 2 20 12 Q29 2 38 12"/>
+    <symbol id="i-candado" viewBox="0 0 80 80">
+      <path fill="none" stroke="#a8742a" stroke-width="7" d="M26 34V20q14-20 28 0v14"/>
+      <path fill="#e7b650" stroke="#6b4310" stroke-width="2.5" d="M40 78C-6 50 6 18 40 36 74 18 86 50 40 78Z"/>
+      <path fill="#fbe29a" d="M16 40q6-12 18-5-12 2-14 16Z"/>
+      <path fill="#b83256" stroke="#6b1830" stroke-width="1.5" d="M40 63c-18-11-9-24 0-12 9-12 18 1 0 12Z"/>
     </symbol>
   </svg>
 
-  <!-- Capa ambiental de nieve, pétalos y corazones -->
-  <div id="clima" aria-hidden="true"></div>
-
   <main>
-    <!-- Escena 1: Hoja de pergamino con sobre floral y florero -->
-    <section class="escena" id="ramo" aria-label="Ramo de lirios en florero">
+    <!-- Escena 1: sobre abierto con lirios y lavanda; luego el florero -->
+    <section class="escena fondo-mesa" id="ramo" aria-label="Invitación">
       <div class="hoja-pergamino">
-        <canvas aria-label="Un ramo de lirios en un florero antiguo"></canvas>
+        <canvas aria-label="Lirios en un florero antiguo"></canvas>
         <button id="sobre" aria-label="Abrir el sobre">
-          <div class="ramo-sobre">
-            <svg class="flor-sobre f-izq"><use href="#i-lirio"/></svg>
-            <svg class="flor-sobre f-der"><use href="#i-lirio"/></svg>
+          <span class="ramo-sobre">
+            <svg class="lav l1"><use href="#i-lavanda"/></svg><svg class="lav l2"><use href="#i-lavanda"/></svg>
             <span class="carta-sobre">
-              <i class="hoja-carta">Nota: para ti ♡</i>
-              <i class="frente"></i>
               <i class="solapa"></i>
+              <i class="hoja-carta">Nota:<br><small>para ti, con todo mi amor ♡</small></i>
+              <i class="frente"></i>
               <i class="sello">❤</i>
-              <i class="estampilla"><svg><use href="#i-lirio"/></svg></i>
+              <svg class="flor-sobre"><use href="#i-lirio"/></svg>
             </span>
-          </div>
+          </span>
           <span class="destino">Para: mi amor<br>De: B.</span>
-          <span class="pista-sobre">toca el sello para abrir</span>
+          <span class="pista-sobre">toca para abrir</span>
         </button>
-        <div class="dedica fuera">
-          <span>para</span><b>mi amor</b>
-          <button id="seguir" class="boton">Tengo algo más ➜</button>
-        </div>
+        <div class="dedica fuera"><b>para mi amor</b><button id="seguir" class="boton">Tengo algo más ➜</button></div>
       </div>
     </section>
 
-    <!-- Escena 2: Mesa de madera con televisor tallado antiguo -->
+    <!-- Escena 2: mesa de madera, televisor redondo tallado y colgante dorado -->
     <section class="escena fuera" id="tele" aria-label="Televisor vintage">
       <h2>conéctalo para ver qué hay dentro</h2>
       <figure class="cuadro"><img src="img/foto1.jpg" alt="Nuestro dibujo"></figure>
+      <svg class="seco s1"><use href="#i-ramita"/></svg><svg class="seco s2"><use href="#i-lavanda"/></svg><svg class="seco s3"><use href="#i-lirio"/></svg>
       <div class="aparato">
         <i class="antena antena-1"></i><i class="antena antena-2"></i>
-        <div class="vidrio">
-          <div class="pantalla">
-            <canvas width="96" height="72"></canvas>
-            <div class="mensaje">sin señal ♡</div>
-          </div>
-        </div>
-        <div class="mandos">
-          <button class="perilla" id="canal" aria-label="Cambiar canal"></button>
-          <i class="parlante"></i><i class="piloto"></i>
-        </div>
-        <div class="puerto"><span>USB ▲</span></div>
+        <div class="vidrio"><div class="pantalla"><canvas width="96" height="72"></canvas><div class="mensaje">sin señal ♡</div></div></div>
+        <div class="mandos"><button class="perilla" id="canal" aria-label="Cambiar canal"></button><i class="parlante"></i><i class="perilla"></i></div>
+        <div class="puerto"><span>♡ ▲</span></div>
         <i class="pata pata-1"></i><i class="pata pata-2"></i>
       </div>
-      <!-- Colgante de corazón dorado estilo llave/USB -->
       <button id="usb" aria-label="Colgante de corazón: tócalo o arrástralo al puerto">
-        <i class="metal"></i>
-        <span>❤<br>para ti</span>
+        <i class="metal"></i><svg><use href="#i-candado"/></svg><i class="cordon"></i>
       </button>
       <p class="guia">arrastra el corazón hasta el puerto (o tócalo)</p>
     </section>
 
-    <!-- Escena 3: Libreta de anillas con el dibujo de ambos -->
-    <section class="escena fuera" id="bloqueo" aria-label="Inicio de sesión">
-      <div class="hoja-pergamino libreta-wrap">
-        <div class="espiral" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <!-- Escena 3: libreta de anillas con nuestro dibujo -->
+    <section class="escena fuera fondo-mesa" id="bloqueo" aria-label="Clave">
+      <div class="hoja-pergamino">
+        <svg class="seco s1"><use href="#i-ramita"/></svg><svg class="seco s2"><use href="#i-lavanda"/></svg><svg class="seco s3"><use href="#i-lirio"/></svg>
         <div class="libreta">
-          <div class="marco-dibujo"><img src="img/foto1.jpg" alt="Nosotros"></div>
-          <h3>hola, amor</h3>
+          <div class="cuaderno"><div class="espiral"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><img src="img/foto1.jpg" alt="Nosotros"></div>
           <p class="pregunta">clave: día y mes en que empezamos ♡</p>
           <div class="puntos-clave" aria-live="polite"><i></i><i></i><i></i><i></i></div>
           <div class="teclado"></div>
@@ -133,61 +114,43 @@
       </div>
     </section>
 
-    <!-- Escena 4: Rincón acuarela con cielo vivo y libro abierto -->
+    <!-- Escena 4: nuestro rincón -->
     <section class="escena fuera" id="escritorio" aria-label="Nuestro rincón">
-      <!-- Cielo en movimiento: sol/luna, estrellas, nubes, aves y mariposas -->
-      <div class="cielo-vivo" aria-hidden="true">
-        <div class="estrellas-capa"></div>
-        <i class="nube nube-1"></i>
-        <i class="nube nube-2"></i>
-        <i class="nube nube-3"></i>
-        <svg class="ave ave-1"><use href="#i-ave"/></svg>
-        <svg class="ave ave-2"><use href="#i-ave"/></svg>
-        <svg class="ave ave-3"><use href="#i-ave"/></svg>
-        <i class="bicho bicho-1"></i>
-        <i class="bicho bicho-2"></i>
-        <i class="bicho bicho-3"></i>
-      </div>
-
-      <button id="astro" aria-label="Cambiar entre día, atardecer y noche" title="Toca el sol o la luna"></button>
-
-      <!-- Colinas de acuarela -->
-      <i class="loma loma-1"></i>
-      <i class="loma loma-2"></i>
-
-      <!-- Árbol de Navidad interactivo -->
-      <button id="arbol-navidad" aria-label="Encender luces del árbol de Navidad" title="Toca el arbolito 🎄">
-        <svg viewBox="0 0 120 150"><use href="#i-arbol"/></svg>
-      </button>
-
-      <svg class="flor flor-1" aria-hidden="true"><use href="#i-lirio"/></svg>
-      <svg class="flor flor-2" aria-hidden="true"><use href="#i-lirio"/></svg>
-
-      <header class="saludo">
-        <h1>nuestro rincón</h1>
-        <time id="hora"></time>
-      </header>
-
+      <canvas id="paisaje" aria-hidden="true"></canvas>
+      <button id="astro" aria-label="Cambiar entre día, atardecer y noche"></button>
+      <i class="nube nube-1"></i><i class="nube nube-2"></i>
+      <i class="bicho bicho-1"></i><i class="bicho bicho-2"></i><i class="bicho bicho-3"></i>
+      <button id="arbol-navidad" aria-label="Encender el árbol"><svg viewBox="0 0 120 150"><use href="#i-arbol"/></svg></button>
       <div id="jardin"></div>
-      <p class="consejo">toca el pasto para plantar lirios o el arbolito 🎄</p>
 
-      <!-- Nota del contador con clip metálico -->
-      <button id="contador" class="nota-clip">
-        <i class="clip" aria-hidden="true"></i>
-        <span>llevamos</span><b></b><span>días juntos ♡</span>
-      </button>
+      <header class="cabecera">
+        <div class="saludo"><h1>Nuestro Rincón ♡</h1><p>Para ti, siempre…</p></div>
+        <nav id="barra" aria-label="Secciones"></nav>
+        <div class="fecha papel-viejo"><span id="dia"></span><time id="hora"></time></div>
+        <div class="cielos" role="group" aria-label="Cielo"><button data-cielo="0" aria-label="Día">☀</button><button data-cielo="1" aria-label="Atardecer">🌇</button><button data-cielo="2" aria-label="Noche">☾</button></div>
+        <button id="hamburguesa" aria-label="Menú">☰</button>
+      </header>
+      <nav id="menu" class="papel-viejo" hidden></nav>
 
-      <!-- Mini reproductor flotante -->
-      <div id="mini" hidden>
-        <button class="nombre"></button>
-        <button data-accion="alternar" aria-label="Pausar o seguir">⏯</button>
-        <button data-accion="siguiente" aria-label="Siguiente">⏭</button>
-      </div>
+      <button id="contador" class="nota-clip"><i class="clip"></i><span>llevamos</span><b></b><span>días juntos ♡</span></button>
+      <p class="mensaje-central papel-viejo">Un pequeño universo de nuestros recuerdos ♡</p>
 
-      <!-- Estante de madera -->
+      <aside id="mini" class="papel-viejo" aria-label="Reproductor">
+        <button class="portada" aria-label="Abrir mixtape"><svg><use href="#i-casete"/></svg></button>
+        <button class="datos"><b class="nombre">Nuestra canción</b><small class="artista">toca play ♡</small></button>
+        <button class="gusta" aria-label="Me encanta" aria-pressed="false">♡</button>
+        <div class="progreso"><i></i></div><span class="tiempo">0:00 / 0:00</span>
+        <div class="botones"><button data-accion="mezclar" aria-label="Al azar">⤨</button><button data-accion="anterior" aria-label="Anterior">⏮</button><button data-accion="alternar" class="grande" aria-label="Reproducir o pausar">▶</button><button data-accion="siguiente" aria-label="Siguiente">⏭</button></div>
+      </aside>
+
+      <div id="fichas"></div>
+      <p class="consejo">planta flores haciendo clic en el pasto ♡</p>
       <nav id="estante" aria-label="Recuerdos"></nav>
     </section>
   </main>
+
+  <!-- Nieve y corazones (un solo lienzo, con requestAnimationFrame) -->
+  <canvas id="clima" aria-hidden="true"></canvas>
 
   <!-- Textura de papel antiguo -->
   <svg id="grano" aria-hidden="true">
@@ -196,6 +159,7 @@
   </svg>
 
   <script src="js/music.js"></script>
+  <script src="js/paisaje.js"></script>
   <script src="js/script.js"></script>
 </body>
 </html>
