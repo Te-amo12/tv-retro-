@@ -11,8 +11,8 @@ const DATA_BASE = {
   tema: {
     animal: 'tortuga',
     frase: 'Soy tu tortuguita: voy despacio, pero siempre llego a ti. 🐢',
-    respaldo: 'Esta letra la canto mejor yo, pero aquí está mi canción favorita para ti 🎶',
-    notaCasete: 'Amor: te grabé tus canciones. Dale play y piensa en mí. — B.'
+    respaldo: 'Esta letra la canto mejor yo, pero aquí está mi canción favorita para ti 🎶'
+    ,notaCasete: 'Dale play y piensa en mí. — B.'
   }
 };
 

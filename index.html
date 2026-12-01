@@ -3,34 +3,43 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Para ti, amor 💾</title>
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Cormorant+Garamond:ital,wght@1,600&family=VT323&display=swap" rel="stylesheet">
+  <title>Para ti, amor ♡</title>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=VT323&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+  <!-- Dibujos propios reutilizables: trazo de tinta, no iconos de sistema -->
+  <svg class="oculto" aria-hidden="true">
+    <symbol id="i-carta" viewBox="0 0 64 64"><path fill="#fff6e8" d="M7 17q25-3 50 1l-1 31q-24 3-48 0Z"/><path fill="none" d="M8 18q15 17 24 18 9-1 24-17"/><path fill="#e0558a" d="M32 43c-12-7-7-16 0-9 7-7 12 2 0 9Z"/></symbol>
+    <symbol id="i-mixtape" viewBox="0 0 64 64"><path fill="#bfe0b8" d="M5 15q27-3 54 0l-1 35q-26 3-52 0Z"/><path fill="#fff6e8" d="M12 22h40v17H12Z"/><circle fill="#ffd6e4" cx="22" cy="31" r="5"/><circle fill="#ffd6e4" cx="42" cy="31" r="5"/><path fill="none" d="M18 50l4-7h20l4 7"/></symbol>
+    <symbol id="i-notas" viewBox="0 0 64 64"><path fill="#fff1a8" d="M11 11l43 2-2 29-12 13-30-2Z"/><path fill="#f6d97a" d="M40 55l1-13 11 0Z"/><path fill="none" d="M20 25h25M20 34h24M20 43h13"/></symbol>
+    <symbol id="i-lirio" viewBox="0 0 60 90"><path fill="none" stroke="#6f9433" d="M30 88q-5-30 0-52"/><path fill="#a9c658" stroke="#5f8030" d="M29 78Q8 72 6 50q20 6 23 28ZM31 66q18-4 22-24-19 4-22 24Z"/><g fill="#f6a9c4" stroke="#b8446c"><path d="M30 38Q16 22 30 3q14 19 0 35Z"/><path d="M30 38Q8 40 3 20q22-3 27 18Z"/><path d="M30 38q22 2 27-18-22-3-27 18Z"/></g><path fill="none" stroke="#d99a2b" d="M30 36l-7-17M30 36l8-15M30 36l1-22"/></symbol>
+  </svg>
+
   <main>
+    <!-- Escena 1: sobre y ramo -->
     <section class="escena" id="ramo" aria-label="Ramo de lirios">
       <canvas aria-label="Un ramo de lirios que florece"></canvas>
       <button id="sobre" aria-label="Abrir el sobre">
         <span class="carta-sobre">
           <i class="hoja-carta">para ti ♡</i><i class="frente"></i><i class="solapa"></i><i class="sello">❤</i>
+          <i class="estampilla"><svg><use href="#i-lirio"/></svg></i>
         </span>
         <span class="destino">Para: mi amor<br>De: B.</span>
         <span class="pista-sobre">toca el sello para abrir</span>
       </button>
-      <div class="dedica fuera">para<b>mi amor</b><button id="seguir">Tengo algo más ➜</button></div>
+      <div class="dedica fuera">para<b>mi amor</b><button id="seguir" class="boton">Tengo algo más ➜</button></div>
     </section>
 
+    <!-- Escena 2: sala con la tele -->
     <section class="escena fuera" id="tele" aria-label="Televisor">
       <h2>conéctalo para ver qué hay dentro</h2>
+      <figure class="cuadro"><img src="img/foto1.jpg" alt="Nuestro dibujo"></figure>
       <div class="aparato">
         <i class="antena antena-1"></i><i class="antena antena-2"></i>
-        <div class="vidrio">
-          <div class="pantalla"><canvas width="96" height="72"></canvas><div class="mensaje">sin señal ♡</div></div>
-        </div>
+        <div class="vidrio"><div class="pantalla"><canvas width="96" height="72"></canvas><div class="mensaje">sin señal ♡</div></div></div>
         <div class="mandos">
           <button class="perilla" id="canal" aria-label="Cambiar canal"></button>
-          <button class="perilla" id="color" aria-label="Cambiar color"></button>
           <i class="parlante"></i><i class="piloto"></i>
         </div>
         <div class="puerto"><span>USB ▲</span></div>
@@ -40,8 +49,9 @@
       <p class="guia">arrastra la memoria hasta el puerto (o tócala)</p>
     </section>
 
+    <!-- Escena 3: clave -->
     <section class="escena fuera" id="bloqueo" aria-label="Inicio de sesión">
-      <div class="tarjeta-clave">
+      <div class="libreta papel">
         <div class="avatar"></div>
         <h3>hola, amor</h3>
         <p class="pregunta">clave: día y mes en que empieza nuestro contador</p>
@@ -50,16 +60,21 @@
       </div>
     </section>
 
+    <!-- Escena 4: escritorio -->
     <section class="escena fuera" id="escritorio" aria-label="Escritorio">
+      <button id="astro" aria-label="Cambiar entre día, atardecer y noche"></button>
       <i class="nube nube-1"></i><i class="nube nube-2"></i>
       <i class="loma loma-1"></i><i class="loma loma-2"></i>
-      <header id="menu"><b>❤</b><span>Amor</span><span>Recuerdos</span><span>Besitos</span><button id="fondo" aria-label="Cambiar fondo">🎨 fondo</button><time id="hora"></time></header>
-      <div id="iconos"></div>
-      <button id="contador" class="papel" aria-label="Contador de días"><small>llevamos</small><b></b><small>días juntos ♡</small></button>
+      <svg class="flor flor-1" aria-hidden="true"><use href="#i-lirio"/></svg>
+      <svg class="flor flor-2" aria-hidden="true"><use href="#i-lirio"/></svg>
+      <svg class="flor flor-3" aria-hidden="true"><use href="#i-lirio"/></svg>
+      <header class="saludo"><h1>nuestro rincón</h1><time id="hora"></time></header>
+      <i class="bicho bicho-1"></i><i class="bicho bicho-2"></i><i class="bicho bicho-3"></i>
+      <div id="jardin"></div>
+      <p class="consejo">toca el pasto y planta un lirio</p>
+      <button id="contador" class="papel"><span>llevamos</span><b></b><span>días juntos ♡</span></button>
       <div id="mini" hidden><button class="nombre"></button><button data-accion="alternar" aria-label="Pausar o seguir">⏯</button><button data-accion="siguiente" aria-label="Siguiente">⏭</button></div>
-      <div id="menu-inicio" class="papel" hidden></div>
-      <aside id="pendientes" class="papel"><h3>Cosas por hacer</h3><ul></ul></aside>
-      <nav id="tareas"><button id="inicio">❤ inicio</button></nav>
+      <nav id="estante" aria-label="Recuerdos"></nav>
     </section>
   </main>
 
