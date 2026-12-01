@@ -1,4 +1,4 @@
-/* Orquestador: datos, escenas vintage, árbol de Navidad, galería y persistencia. */
+/* Orquestador: florero antiguo, televisor tallado, cielo vivo y libro abierto. */
 
 const DATOS = {
   desde: '2026-11-15T00:00:00-05:00',
@@ -24,7 +24,7 @@ const DATOS = {
     },
     {
       src: 'img/foto2.jpg',
-      pie: 'Abrakadabra, abrigaditos juntos 🧣',
+      pie: 'Abrigaditos juntos 🧣',
       detras: 'Promesa de diciembre: compartir bufanda, risas y todo lo bonito que venga.'
     }
   ],
@@ -44,47 +44,49 @@ const crear = (tag, clase = '', texto = '', padre) => {
   return e;
 };
 const torcer = e => e.style.setProperty('--giro', al(-3, 3).toFixed(2) + 'deg');
-const textos = (lista, nombre) => (Array.isArray(lista) ? lista : []).filter(t => typeof t === 'string' && t.trim());
+const textos = lista => (Array.isArray(lista) ? lista : []).filter(t => typeof t === 'string' && t.trim());
 const pasarA = id => document.querySelectorAll('.escena').forEach(s => s.classList.toggle('fuera', s.id !== id));
 
 /* ===== Persistencia ===== */
-const CLAVE = 'amor-diciembre-vintage';
+const CLAVE = 'amor-scrapbook-v3';
 const memoria = { leidas: [], cancion: null, fondo: 0, jardin: [], arbol: false };
 try { Object.assign(memoria, JSON.parse(localStorage.getItem(CLAVE))); } catch {}
 if (!Array.isArray(memoria.leidas)) memoria.leidas = [];
 if (!Array.isArray(memoria.jardin)) memoria.jardin = [];
 const guardar = () => { try { localStorage.setItem(CLAVE, JSON.stringify(memoria)); } catch {} };
 
-/* ===== Clima: copos de nieve y corazones suaves ===== */
+/* ===== Clima ambiental: nieve, corazones y destellos ===== */
 function iniciarClima() {
   if (calma) return;
   const capaClima = $('clima');
   setInterval(() => {
     if (document.hidden) return;
-    const esCorazon = Math.random() < 0.28;
-    const copo = crear('span', 'copo' + (esCorazon ? ' corazon' : ''), esCorazon ? '♡' : '❄', capaClima);
+    const r = Math.random();
+    const simbolo = r < 0.25 ? '♡' : (r < 0.45 ? '✦' : '❄');
+    const copo = crear('span', 'copo' + (simbolo === '♡' ? ' corazon' : ''), simbolo, capaClima);
     copo.style.left = al(0, 100) + 'vw';
-    copo.style.fontSize = al(11, 21) + 'px';
+    copo.style.fontSize = al(11, 20) + 'px';
     copo.style.opacity = al(0.45, 0.9);
     copo.style.setProperty('--deriva', al(-45, 45) + 'px');
     const duracion = al(6, 12);
     copo.style.animationDuration = duracion + 's';
     setTimeout(() => copo.remove(), duracion * 1000);
-  }, 550);
+  }, 500);
 }
 iniciarClima();
 
-/* ===== Escena 1: ramo de lirios ===== */
+/* ===== Escena 1: Ramo de lirios dentro de un florero antiguo ===== */
 const lienzo = document.querySelector('#ramo canvas'), g = lienzo.getContext('2d');
 let inicio = null, abierto = false, W, H, E;
 const suave = t => { t = Math.min(1, Math.max(0, t)); return t * t * (3 - 2 * t); };
 const azar = n => { const s = Math.sin(n * 91.7) * 43758.5; return s - Math.floor(s); };
 function medir() {
-  W = innerWidth; H = innerHeight;
+  const rect = lienzo.parentElement.getBoundingClientRect();
+  W = rect.width || innerWidth; H = rect.height || innerHeight;
   const d = Math.min(devicePixelRatio, 2);
   lienzo.width = W * d; lienzo.height = H * d;
   g.setTransform(d, 0, 0, d, 0, 0);
-  E = Math.min(W / 380, H / 660);
+  E = Math.min(W / 380, H / 680);
 }
 function hoja(largo, ancho, curva) {
   g.beginPath();
@@ -98,21 +100,9 @@ function degradado(largo, colores) {
   return f;
 }
 function petalo(a, largo, ancho, curva, colores, n) {
-  g.save();
-  g.rotate(a);
-  hoja(largo, ancho, curva);
-  g.fillStyle = degradado(largo, colores);
-  g.fill();
-  g.strokeStyle = '#9e385b99';
-  g.lineWidth = .9;
-  g.stroke();
-  g.strokeStyle = '#ad4066aa';
-  g.lineWidth = .7;
-  [-.35, 0, .35].forEach(s => {
-    g.beginPath(); g.moveTo(largo * .08, 0);
-    g.quadraticCurveTo(largo * .45, s * ancho, largo * (s ? .72 : .92), curva * (s ? .45 : .8) + s * ancho * .25);
-    g.stroke();
-  });
+  g.save(); g.rotate(a); hoja(largo, ancho, curva);
+  g.fillStyle = degradado(largo, colores); g.fill();
+  g.strokeStyle = '#75334999'; g.lineWidth = 1; g.stroke();
   g.fillStyle = '#872448';
   for (let i = 0; i < 9; i++) {
     g.beginPath();
@@ -123,9 +113,7 @@ function petalo(a, largo, ancho, curva, colores, n) {
 }
 function lirio(x, y, tam, giro, abre, n) {
   if (abre <= 0) return;
-  g.save();
-  g.translate(x, y);
-  g.rotate(giro);
+  g.save(); g.translate(x, y); g.rotate(giro);
   g.scale(.25 + abre * .75, (.25 + abre * .75) * .88);
   const apertura = .28 + abre * .72;
   const aire = i => calma ? 0 : Math.sin(performance.now() * .001 + n + i) * .05;
@@ -138,8 +126,7 @@ function lirio(x, y, tam, giro, abre, n) {
   for (let i = 0; i < 6; i++) {
     const a = -Math.PI / 2 + (i - 2.5) * .3, l = tam * (.62 + azar(n + i) * .2 + (i === 3 ? .28 : 0)) * largo;
     const px = Math.cos(a) * l, py = Math.sin(a) * l;
-    g.strokeStyle = i === 3 ? '#d4953b' : '#bfa34b';
-    g.lineWidth = i === 3 ? 2.4 : 1.3;
+    g.strokeStyle = i === 3 ? '#d4953b' : '#bfa34b'; g.lineWidth = i === 3 ? 2.4 : 1.3;
     g.beginPath(); g.moveTo(0, 0); g.quadraticCurveTo(px * .2, py * .8, px, py); g.stroke();
     if (!largo) continue;
     g.fillStyle = i === 3 ? '#e09a38' : '#9c4328';
@@ -147,17 +134,43 @@ function lirio(x, y, tam, giro, abre, n) {
   }
   g.restore();
 }
-function capullo(x, y, tam, giro, k) {
-  if (k <= 0) return;
+function dibujarFlorero(crece) {
+  if (crece <= 0) return;
   g.save();
-  g.translate(x, y);
-  g.rotate(giro);
-  g.scale(k, k);
-  [[0, .2], [-.1, .13], [.1, .13]].forEach(([a, w]) => {
-    g.save(); g.rotate(a); hoja(tam, tam * w, 0);
-    g.fillStyle = degradado(tam, ['#a8ba6a', '#f2e3ce', '#ecc0c3']); g.fill();
-    g.strokeStyle = '#a87c6099'; g.lineWidth = .8; g.stroke(); g.restore();
-  });
+  g.translate(0, 15);
+  g.scale(crece, crece);
+  // Cuerpo del florero vintage en cerámica crema y detalles florales
+  g.beginPath();
+  g.moveTo(-26, 0);
+  g.bezierCurveTo(-22, 18, -54, 42, -46, 98);
+  g.quadraticCurveTo(-40, 118, 0, 120);
+  g.quadraticCurveTo(40, 118, 46, 98);
+  g.bezierCurveTo(54, 42, 22, 18, 26, 0);
+  g.closePath();
+  const grad = g.createLinearGradient(-48, 0, 48, 120);
+  grad.addColorStop(0, '#f5e4cc');
+  grad.addColorStop(0.5, '#e6c59e');
+  grad.addColorStop(1, '#c4986c');
+  g.fillStyle = grad;
+  g.fill();
+  g.strokeStyle = '#5c3824';
+  g.lineWidth = 2.4;
+  g.stroke();
+
+  // Cuello y borde superior
+  g.beginPath();
+  g.ellipse(0, 0, 28, 6, 0, 0, Math.PI * 2);
+  g.fillStyle = '#d6b085';
+  g.fill();
+  g.stroke();
+
+  // Dibujo ornamental en el centro del florero
+  g.strokeStyle = '#9e476688';
+  g.lineWidth = 1.8;
+  g.beginPath();
+  g.moveTo(0, 38); g.quadraticCurveTo(-18, 58, -8, 86);
+  g.moveTo(0, 38); g.quadraticCurveTo(18, 58, 8, 86);
+  g.stroke();
   g.restore();
 }
 function pintar(ms) {
@@ -165,53 +178,36 @@ function pintar(ms) {
   if (!abierto) inicio = ms;
   inicio ??= ms;
   const t = calma ? 9 : (ms - inicio) / 1000;
-  const fondo = g.createRadialGradient(W / 2, H * .38, 20, W / 2, H * .45, H * .75);
-  fondo.addColorStop(0, '#fdf6ed');
-  fondo.addColorStop(1, '#f3d7dc');
-  g.fillStyle = fondo;
-  g.fillRect(0, 0, W, H);
+  g.clearRect(0, 0, W, H);
   g.save();
-  g.translate(W / 2, H * .64);
+  g.translate(W / 2, H * .56);
   g.scale(E, E);
-  g.rotate(Math.sin(ms / 1100) * .012);
-  const tallos = [[-100, -255, -20], [95, -270, 25], [0, -345, -6], [-52, -170, -30], [60, -165, 28], [-130, -335, -50], [128, -348, 48]];
-  const crece = suave(t / 1.6);
+  g.rotate(Math.sin(ms / 1100) * .01);
+  const tallos = [[-95, -245, -20], [90, -260, 25], [0, -325, -6], [-50, -165, -30], [55, -160, 28]];
+  const crece = suave(t / 1.5);
   g.lineCap = 'round';
   tallos.forEach(([x, y, c], i) => {
-    g.strokeStyle = i % 2 ? '#7b9649' : '#8fa858';
+    g.strokeStyle = i % 2 ? '#6e8c45' : '#85a356';
     g.lineWidth = 5;
     g.beginPath();
-    g.moveTo((i - 3) * 3, 95);
-    const mx = c * .4, my = y * .35;
-    g.quadraticCurveTo(mx * crece, 95 + (my - 95) * crece, x * crece, 95 + (y - 95) * crece);
+    g.moveTo((i - 2) * 4, 25);
+    g.quadraticCurveTo(c * .4 * crece, 25 + (y * .35 - 25) * crece, x * crece, 25 + (y - 25) * crece);
     g.stroke();
   });
-  [[-2.55, 175, 24, 55], [-.6, 170, 24, -55], [-2.05, 190, 20, 30], [-1.1, 195, 20, -32], [-2.9, 130, 17, 45], [-.25, 135, 17, -45]]
+  [[-2.5, 145, 22, 45], [-.6, 140, 22, -45], [-2.0, 160, 18, 28], [-1.1, 165, 18, -28]]
     .forEach(([a, l, w, c], i) => {
-      const k = suave((t - .5 - i * .1) / 1.4);
+      const k = suave((t - .4 - i * .1) / 1.3);
       if (!k) return;
-      g.save(); g.translate(0, 20 - i * 7); g.rotate(a); hoja(l * k, w * k, c * k);
-      g.fillStyle = degradado(l * k, ['#628236', '#9eb55c', '#d8dc86']); g.fill();
-      g.strokeStyle = '#526e2c99'; g.lineWidth = 1; g.stroke();
-      g.beginPath(); g.moveTo(0, 0); g.quadraticCurveTo(l * k * .5, 0, l * k * .95, c * k * .9); g.stroke();
+      g.save(); g.translate(0, 12 - i * 4); g.rotate(a); hoja(l * k, w * k, c * k);
+      g.fillStyle = degradado(l * k, ['#5b7834', '#94ab56', '#cfd482']); g.fill();
+      g.strokeStyle = '#4a233488'; g.lineWidth = 1; g.stroke();
       g.restore();
     });
-  capullo(-130, -335, 78, -2.15, suave((t - 1.2) / 1));
-  capullo(128, -348, 82, -1.05, suave((t - 1.4) / 1));
-  [[0, -345, 74, 0], [-100, -255, 80, -.5], [95, -270, 78, .55], [-52, -170, 70, -.85], [60, -165, 72, .8]]
-    .forEach(([x, y, tam, giro], i) => lirio(x, y, tam, giro + Math.sin(ms / 900 + i) * .02, suave((t - 1.4 - i * .35) / 1.8), i * 100 + 1));
-  g.fillStyle = '#de7e9f';
-  [-1, 1].forEach(s => { g.save(); g.translate(0, 58); g.rotate(s < 0 ? Math.PI - .25 : .25); hoja(42 * crece, 17 * crece, 0); g.fill(); g.restore(); });
-  g.strokeStyle = '#de7e9f'; g.lineWidth = 6;
-  g.beginPath(); g.moveTo(-22 * crece, 102); g.quadraticCurveTo(-4, 74, 0, 58); g.quadraticCurveTo(4, 74, 22 * crece, 102); g.stroke();
-  g.fillStyle = '#c8567e'; g.beginPath(); g.arc(0, 58, 8 * crece, 0, 7); g.fill();
+  [[0, -325, 72, 0], [-95, -245, 76, -.5], [90, -260, 74, .55], [-50, -165, 68, -.85], [55, -160, 70, .8]]
+    .forEach(([x, y, tam, giro], i) => lirio(x, y, tam, giro + Math.sin(ms / 900 + i) * .02, suave((t - 1.2 - i * .32) / 1.7), i * 100 + 1));
+  dibujarFlorero(crece);
   g.restore();
-  for (let i = 0; i < 12 && t > 3.5 && !calma; i++) {
-    const y = (ms / (28 + i * 3) + azar(i) * H) % H;
-    g.save(); g.translate(azar(i + 20) * W + Math.sin(ms / 900 + i) * 22, y); g.rotate(ms / 800 + i);
-    hoja(11, 5, 2); g.fillStyle = '#e89bb699'; g.fill(); g.restore();
-  }
-  if (t > 3.8) document.querySelector('.dedica').classList.remove('fuera');
+  if (t > 3.2) document.querySelector('.dedica').classList.remove('fuera');
   requestAnimationFrame(pintar);
 }
 medir();
@@ -223,11 +219,11 @@ $('sobre').onclick = () => {
   if (sobre.classList.contains('abriendo')) return;
   sobre.classList.add('abriendo');
   navigator.vibrate?.(30);
-  setTimeout(() => { abierto = true; sobre.classList.add('abierto'); corazones(14); }, calma ? 0 : 1800);
+  setTimeout(() => { abierto = true; sobre.classList.add('abierto'); corazones(14); }, calma ? 0 : 1700);
 };
 $('seguir').onclick = () => pasarA('tele');
 
-/* ===== Escena 2: televisor ===== */
+/* ===== Escena 2: Televisor antiguo ===== */
 let audio;
 function bip(frecuencia, dura = .12, tipo = 'sine') {
   try {
@@ -252,7 +248,7 @@ const estatica = setInterval(() => {
   nieve.putImageData(grano, 0, 0);
 }, calma ? 1000 : 80);
 
-const CANALES = ['sin señal ♡', 'canal 1: te extraño', 'canal 2: feliz diciembre, amor', 'canal 3: falta tu memoria ▼'];
+const CANALES = ['sin señal ♡', 'canal 1: te extraño', 'canal 2: feliz diciembre, amor', 'canal 3: falta el corazón ▼'];
 let canal = 0, giroCanal = 0;
 $('canal').onclick = () => {
   canal = (canal + 1) % CANALES.length;
@@ -304,7 +300,6 @@ function conectar() {
     puerto.classList.remove('cerca');
     puerto.classList.add('lleno');
     bip(520); setTimeout(() => bip(780, .16), 110);
-    navigator.vibrate?.([40, 60, 40]);
     arrancar();
   }, 750);
 }
@@ -313,21 +308,12 @@ function arrancar() {
   document.querySelector('.aparato').classList.add('encendida');
   const p = document.querySelector('.pantalla');
   p.replaceChildren();
-  const texto = crear('p', '', 'memoria detectada ♡', p);
-  const barra = crear('i', '', '', crear('div', 'barra', '', p));
-  const porcentaje = crear('small', '', '0%', p);
-  const pasos = ['memoria detectada ♡', 'copiando abrazos…', 'cargando canciones…', 'encendiendo luces…'];
-  let n = 0;
-  const carga = setInterval(() => {
-    n += 2;
-    barra.style.width = porcentaje.textContent = n + '%';
-    texto.textContent = pasos[Math.min(3, Math.floor(n / 25))];
-    if (n < 100) return;
-    clearInterval(carga);
-    texto.textContent = '¡hola, amor! ❤';
-    bip(660, .3, 'triangle');
-    setTimeout(() => pasarA('bloqueo'), 1300);
-  }, 75);
+  const img = crear('img', '', '', p);
+  img.src = 'img/foto2.jpg';
+  Object.assign(img.style, { width: '72%', borderRadius: '10px', border: '2px solid #431d2e' });
+  const texto = crear('p', '', '¡hola, amor! ❤', p);
+  bip(660, .3, 'triangle');
+  setTimeout(() => pasarA('bloqueo'), 1900);
 }
 
 /* ===== Tortuga Pixel ===== */
@@ -349,41 +335,51 @@ const TORTU_PIXEL = [
   '..nnnrrnnrrnnn..', '.nonrrrrrrrrnon.', 'noonrrrrrrrrnoon', 'noovvrrrrrrvvoon',
   '.nonnnrrrrnnnon.', '..nnvvnddnvvnn..', '...nnnn..nnnn...'];
 
-document.querySelector('.avatar').append(pixel(TORTU_PIXEL));
-
-/* ===== Ventanas de recuerdos ===== */
+/* ===== Ventanas y Cuaderno Abierto de Doble Página (tipo Spicetify) ===== */
 const RECUERDOS = {
   carta: {
     titulo: 'carta para ti',
     llenar(c) {
-      textos(DATOS.carta, 'carta').forEach(t => crear('p', '', t, c));
+      textos(DATOS.carta).forEach(t => crear('p', '', t, c));
     }
   },
   mixtape: {
-    titulo: 'tus canciones',
+    titulo: 'nuestro libro de canciones (toca una estrofa para adelantar)',
     llenar(c) {
-      const casete = crear('div', 'casete', '', c);
+      c.classList.add('libro-spicetify');
+      const izq = crear('div', 'pagina-izq', '', c);
+      const der = crear('div', 'pagina-der', '', c);
+
+      // Página izquierda: Casete + Video + Lista
+      const casete = crear('div', 'casete', '', izq);
       crear('div', 'etiqueta-casete', DATA_BASE.tema.notaCasete, casete);
       const carretes = crear('div', 'carretes', '', casete);
       crear('i', '', '', carretes); crear('i', '', '', carretes);
-      crear('div', 'reproductor', '', c);
-      crear('p', 'ahora', '', c);
-      const mandos = crear('div', 'controles', '', c);
+      crear('div', 'reproductor', '', izq);
+      crear('p', 'ahora', '', izq);
+      const mandos = crear('div', 'controles', '', izq);
       [['⏮', 'Anterior', 'anterior', ''], ['▶', 'Reproducir o pausar', 'alternar', 'play'], ['⏭', 'Siguiente', 'siguiente', '']].forEach(([icono, nombre, accion, clase]) => {
         const b = crear('button', 'boton ' + clase, icono, mandos);
         b.setAttribute('aria-label', nombre);
         b.onclick = () => Reproductor[accion]();
       });
-      crear('p', 'aviso', '', c);
-      const lista = crear('ol', 'pistas', '', c);
+      crear('p', 'aviso', '', izq);
+      const lista = crear('ol', 'pistas', '', izq);
       Reproductor.lista.forEach(cancion => {
         const b = crear('button', 'pista', cancion.titulo, crear('li', '', '', lista));
         crear('small', '', cancion.artista, b);
-        b.onclick = () => { renderCancion(cancion.id); c.scrollTo({ top: 0, behavior: 'smooth' }); };
+        b.onclick = () => renderCancion(cancion.id);
       });
-      crear('p', 'letra', '', c);
+
+      // Página derecha: Letra sincronizada en vivo
+      const head = crear('div', 'encabezado-letra', '', der);
+      crear('span', '', '♪ Letra sincronizada', head);
+      crear('small', '', 'toca un verso', head);
+      crear('div', 'letra-sync', '', der);
+
       Reproductor.raiz = c;
       Reproductor.i = Math.max(0, Reproductor.lista.findIndex(x => x.id === memoria.cancion));
+      pintarVersos(Reproductor.lista[Reproductor.i]);
       Reproductor.pintar();
     }
   },
@@ -407,12 +403,12 @@ const RECUERDOS = {
     }
   },
   notitas: {
-    titulo: 'notitas',
+    titulo: 'tablero de notitas',
     llenar(c) {
       const tablero = crear('div', 'tablero', '', c);
-      textos(DATOS.notitas, 'notitas').forEach((t, i) => {
+      textos(DATOS.notitas).forEach((t, i) => {
         const leida = memoria.leidas.includes(i);
-        const n = crear('button', 'nota papel' + (leida ? ' leida' : ''), leida ? t : '♡', tablero);
+        const n = crear('button', 'nota' + (leida ? ' leida' : ''), leida ? t : '♡', tablero);
         torcer(n);
         n.onclick = () => {
           n.textContent = t;
@@ -436,8 +432,7 @@ const RECUERDOS = {
     llenar(c) {
       const cajas = crear('div', 'cajas', '', c);
       ['días', 'horas', 'min', 'seg'].forEach(t => {
-        const d = crear('div', 'papel', '', cajas);
-        torcer(d);
+        const d = crear('div', '', '', cajas);
         crear('b', '', '0', d);
         crear('small', '', t, d);
       });
@@ -447,7 +442,7 @@ const RECUERDOS = {
   }
 };
 
-let capa = 10;
+let capa = 20;
 const cerrarTodo = () => document.querySelectorAll('.ventana').forEach(v => v.hidden = true);
 function abrir(nombre) {
   const dato = RECUERDOS[nombre];
@@ -459,7 +454,6 @@ function abrir(nombre) {
   v.id = 'v-' + nombre;
   v.setAttribute('role', 'dialog');
   v.setAttribute('aria-label', dato.titulo);
-  torcer(v);
   const barra = crear('header', 'titulo', '', v);
   crear('h2', '', dato.titulo, barra);
   const cerrar = crear('button', '', '✕', barra);
@@ -487,7 +481,6 @@ function abrir(nombre) {
   svg.append(uso);
   b.append(svg);
   crear('span', '', texto, b);
-  torcer(b);
   b.onclick = () => abrir(texto);
 });
 
@@ -511,7 +504,6 @@ function tic() {
   $('contador').querySelector('b').textContent = partes[0];
   document.querySelectorAll('.cajas b').forEach((b, i) => b.textContent = partes[i]);
 }
-torcer($('contador'));
 $('contador').onclick = () => abrir('contador');
 
 /* ===== Cielo ===== */
@@ -573,7 +565,7 @@ function teclear(t) {
     if (escrito === DATOS.clave) {
       pasarA('escritorio');
       corazones(28);
-      setTimeout(() => abrir('carta'), 1400);
+      setTimeout(() => abrir('carta'), 1200);
       return;
     }
     const tarjeta = document.querySelector('.libreta');
