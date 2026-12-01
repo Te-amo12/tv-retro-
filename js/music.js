@@ -1,4 +1,4 @@
-/* Módulo de audio y video con las letras completas integradas. */
+/* Módulo de audio y video con letras sincronizadas al tiempo del reproductor (estilo Spicetify). */
 const DATA_BASE = {
   canciones: [
     {
@@ -6,226 +6,94 @@ const DATA_BASE = {
       titulo: 'Small Worlds',
       artista: 'Mac Miller',
       youtubeId: 'OyU5bkxqS_Q',
-      letra: `Yeah, yeah
-
-The world is so small till it ain't
-Yeah
-I'm buildin' up a wall till it break
-She hate it when I call and it's late
-I don't wanna keep you waitin'
-I hope I never keep you waitin'
-Yeah
-
-I think I know it all, but I don't
-Why you always at the mall when you broke?
-Yeah
-And I just wanna ball, maybe dunk
-But I never been tall, yeah
-I might trip, I never fall
-God knows I came close (don't try this at home)
-I know I probably need to do better
-Fuck whoever, keep my shit together
-You never told me bein' rich was so lonely
-Nobody know me, oh, well
-Hard to complain from this five-star hotel
-I'm always in a rush, I've been thinkin' too much, but
-Keep it on the hush, no one need to know, just us
-
-That's really all it takes
-We don't need nothin' but today (day)
-Today (day), today (day), today (day)
-
-The world is so small till it ain't (till it ain't, till it ain't, till it ain't)
-I'm buildin' up a wall till it break (till it break, till it break, till it break)
-She hate it when I call and it's late (and it's late, and it's late)
-I don't wanna keep you waitin' (I don't wanna keep you waitin')
-I hope I never keep you waitin' (I hope I never keep you waitin', waitin', waitin')
-
-Yeah, got a bad attitude, playin' till I'm out of moves
-No need for shame, I get mo' peace at slow speeds
-Go beat the game, young control freak
-It's cold in my veins, I'm below freezin', snow season (made me)
-They know that I so need my space
-Don't wanna grow old, so I smoke just in case
-She say that I glow below the waist
-And the stroke is just so PGA
-All I got is a little bit of space and time
-Drawin' shapes and lines of a world we made
-Tomorrow may be right around the corner
-But I swear it's gon' be worth it if I make you wait
-There's somewhere above you, keep reachin' up
-
-That's really all it takes (that's really all it takes)
-We don't need nothin' but today (day)
-Today (day), today (day), today (day)
-
-The world is so small till it ain't
-I'm buildin' up a wall till it break
-She hate it when I call and it's late
-I don't wanna keep you waitin'
-I hope I never keep you waitin'
-
-Yeah, nine times out of ten, I get it wrong
-That's why I wrote this song, tell myself to hold on
-I can feel my fingers slippin', in a motherfuckin' instant I'll be gone
-Do you want it all if it's all mediocre?
-Starin' at the wall and the wall full of posters
-Lookin' at my dreams, who I wanna be?
-I guess you gotta see it to believe
-Ooh, I been a fool, but it's cool, that's what human beings do
-Keep your eyes to the sky, never glued to your shoes
-Guess there was a time when my mind was consumed
-But the Sun comin' out now, clouds start to move
-Don't tell me nothin' but the truth
-I'm tired, I don't got a spare second
-Win or lose, win or lose
-I don't keep count, nobody checkin'`
+      // [segundo, "estrofa"] sincronizado con el video
+      sync: [
+        [0, "Yeah, yeah"],
+        [14, "The world is so small till it ain't\nYeah, I'm buildin' up a wall till it break"],
+        [22, "She hate it when I call and it's late\nI don't wanna keep you waitin'\nI hope I never keep you waitin'"],
+        [33, "I think I know it all, but I don't\nWhy you always at the mall when you broke?"],
+        [41, "And I just wanna ball, maybe dunk\nBut I never been tall, yeah\nI might trip, I never fall"],
+        [52, "God knows I came close (don't try this at home)\nI know I probably need to do better\nFuck whoever, keep my shit together"],
+        [63, "You never told me bein' rich was so lonely\nNobody know me, oh, well\nHard to complain from this five-star hotel"],
+        [74, "I'm always in a rush, I've been thinkin' too much, but\nKeep it on the hush, no one need to know, just us"],
+        [84, "That's really all it takes\nWe don't need nothin' but today (day)\nToday (day), today (day), today (day)"],
+        [95, "The world is so small till it ain't\nI'm buildin' up a wall till it break\nShe hate it when I call and it's late"],
+        [104, "I don't wanna keep you waitin'\nI hope I never keep you waitin'"],
+        [135, "Yeah, got a bad attitude, playin' till I'm out of moves\nNo need for shame, I get mo' peace at slow speeds"],
+        [147, "Go beat the game, young control freak\nIt's cold in my veins, I'm below freezin', snow season"],
+        [168, "All I got is a little bit of space and time\nDrawin' shapes and lines of a world we made"],
+        [178, "Tomorrow may be right around the corner\nBut I swear it's gon' be worth it if I make you wait\nThere's somewhere above you, keep reachin' up"],
+        [189, "That's really all it takes\nWe don't need nothin' but today\nToday, today, today"],
+        [199, "The world is so small till it ain't\nI'm buildin' up a wall till it break\nShe hate it when I call and it's late\nI don't wanna keep you waitin'\nI hope I never keep you waitin'"],
+        [221, "Yeah, nine times out of ten, I get it wrong\nThat's why I wrote this song, tell myself to hold on"],
+        [242, "Ooh, I been a fool, but it's cool, that's what human beings do\nKeep your eyes to the sky, never glued to your shoes"],
+        [254, "Guess there was a time when my mind was consumed\nBut the Sun comin' out now, clouds start to move\nDon't tell me nothin' but the truth"]
+      ]
     },
     {
       id: 'my-one-and-only-love',
       titulo: 'My One and Only Love',
       artista: 'Mon Laferte, Natalia Lafourcade y Silvana Estrada',
       youtubeId: 'lcoqOPaBe9M',
-      letra: `(Uh-uh-uh-uh)
-
-Mi querido amor
-Yo sé, quedaron cicatrices
-Hoy será mejor
-Ya sabemos de nuestros matices
-Ah, ah, yo sé que sanará
-Ah, ah, yo sé que sanará
-
-No hay razón
-Para no amarte como te amo
-Razón, estaremos bien
-No lloraremos, ah-ah, ah-ah-ah
-Llorar, ah-ah, estaremos bien
-No lloraremos
-
-(Uh-uh-uh-uh)
-
-Mi querido amor, seremos un lugar seguro
-El tiempo pasará, tenemos miles de futuros
-Ah, ah, yo sé que sanará
-Ah, ah, yo sé que sanará
-
-No hay razón
-Para no amarte como te amo
-Razón, estaremos bien
-No lloraremos, ah-ah, ah-ah-ah
-Ah-ah, ah-ah-ah
-
-(Uh-uh-uh-uh)
-Y, de blanco, te esperé en el altar (ah)
-Tú eres lo que siempre yo soñé (uh)
-Mi amor, mi único y verdadero amor (uh)
-
-No hay razón
-Para no amarte como te amo
-Razón, estaremos bien
-No lloraremos, ah-ah, ah-ah-ah
-Ah-ah, tú y yo en cada eternidad`
+      sync: [
+        [0, "(Uh-uh-uh-uh)"],
+        [16, "Mi querido amor\nYo sé, quedaron cicatrices\nHoy será mejor\nYa sabemos de nuestros matices"],
+        [33, "Ah, ah, yo sé que sanará\nAh, ah, yo sé que sanará"],
+        [45, "No hay razón\nPara no amarte como te amo\nRazón, estaremos bien\nNo lloraremos, ah-ah, ah-ah-ah"],
+        [63, "Llorar, ah-ah, estaremos bien\nNo lloraremos\n(Uh-uh-uh-uh)"],
+        [82, "Mi querido amor, seremos un lugar seguro\nEl tiempo pasará, tenemos miles de futuros"],
+        [99, "Ah, ah, yo sé que sanará\nAh, ah, yo sé que sanará"],
+        [112, "No hay razón\nPara no amarte como te amo\nRazón, estaremos bien\nNo lloraremos, ah-ah, ah-ah-ah"],
+        [135, "(Uh-uh-uh-uh)\nY, de blanco, te esperé en el altar (ah)\nTú eres lo que siempre yo soñé (uh)\nMi amor, mi único y verdadero amor (uh)"],
+        [156, "No hay razón\nPara no amarte como te amo\nRazón, estaremos bien\nNo lloraremos, ah-ah, ah-ah-ah\nAh-ah, tú y yo en cada eternidad"]
+      ]
     },
     {
       id: 'primaveral',
       titulo: 'Primaveral',
       artista: 'Mon Laferte',
       youtubeId: 'plUBZosuW7M',
-      letra: `¿Qué puedo decir al verte así?
-No hay nada que me guste más que estar desnudos
-Recién acabamos de hacer el amor
-Y escuchamos mirando al techo esa canción
-Que habla de si esto será real
-Que habla de si esto es una locura
-Que habla que tú ya colgaste tu armadura en mi portal
-
-Días de amor primaveral
-Humanos que son sentimental
-Tiempo de mi bipolaridad, soy inestable pero sabes que te amo
-Días de amor primaveral
-Nadie me ha querido tan real
-Eres lo mejor que me ha pasado
-Y aunque sé que puedo ser insoportable
-
-Cuando mi habitación alcanza para dos
-Todo el universo calza bajo el mismo sol
-A veces todo es tan normal, tan tranquilo
-No creo haberme visto antes, ahora me veo cuando te miro
-Luego me preparo un té
-Y me voy a tocar la guitarra
-Tú te quedas dormido y te hago esta canción para que estés tranquilo
-
-Días de amor primaveral
-Humanos que son sentimental
-Tiempo de mi bipolaridad, soy inestable pero sabes que te amo
-Días de amor primaveral
-Nadie me ha querido tan real
-Eres lo mejor que me ha pasado
-Y aunque sé que puedo ser insoportable
-
-A veces me siento cansada
-Y llego a tumbarme en la cama
-A veces me aburre la vida
-Tú me haces más bellos los días`
+      sync: [
+        [0, "♪ Introducción..."],
+        [15, "¿Qué puedo decir al verte así?\nNo hay nada que me guste más que estar desnudos\nRecién acabamos de hacer el amor"],
+        [27, "Y escuchamos mirando al techo esa canción\nQue habla de si esto será real\nQue habla de si esto es una locura\nQue habla que tú ya colgaste tu armadura en mi portal"],
+        [43, "Días de amor primaveral\nHumanos que son sentimental\nTiempo de mi bipolaridad, soy inestable pero sabes que te amo"],
+        [58, "Días de amor primaveral\nNadie me ha querido tan real\nEres lo mejor que me ha pasado\nY aunque sé que puedo ser insoportable"],
+        [82, "Cuando mi habitación alcanza para dos\nTodo el universo calza bajo el mismo sol\nA veces todo es tan normal, tan tranquilo\nNo creo haberme visto antes, ahora me veo cuando te miro"],
+        [102, "Luego me preparo un té\nY me voy a tocar la guitarra\nTú te quedas dormido y te hago esta canción para que estés tranquilo"],
+        [116, "Días de amor primaveral\nHumanos que son sentimental\nTiempo de mi bipolaridad, soy inestable pero sabes que te amo"],
+        [131, "Días de amor primaveral\nNadie me ha querido tan real\nEres lo mejor que me ha pasado\nY aunque sé que puedo ser insoportable"],
+        [154, "A veces me siento cansada\nY llego a tumbarme en la cama\nA veces me aburre la vida\nTú me haces más bellos los días"]
+      ]
     },
     {
       id: 'azul',
       titulo: 'Azul',
       artista: 'Zoé',
       youtubeId: 'TeqXZY4P6Mk',
-      letra: `Tú, qué manera de aferrarte, tú
-Tú, que me orbitas como el sol
-Tú, pegada a la pared
-Tú, que habitas en mi mente, tú
-Tú, en cada esquina, tú
-Tú, debajo del mantel
-
-Estoy cayéndome a pedazos por tu ausencia
-Y lo peor es que no quiero verte nunca
-Estoy hundiéndome en el hábito de amarte
-Y tú ya me olvidaste
-
-Tu mirada en el retrovisor
-Tú, con el vestido azul
-Tú, llorando en el andén
-
-Estoy cayéndome a pedazos por tu ausencia
-Y lo peor es que no quiero verte nunca
-Estoy hundiéndome en el hábito de amarte
-Y tú ya tienes a otro
-
-Tienes a otro
-Ya tienes otro
-Ya me olvidaste, ah
-Ya me olvidaste, uh
-Ya me olvidaste
-
-Estoy cayéndome a pedazos por tu ausencia
-Y lo peor es que no quiero verte nunca
-Estoy hundiéndome en el hábito de amarte
-Y tú ya me olvidaste
-
-Ya me olvidaste
-Ya tienes otro`
+      sync: [
+        [0, "♪ Introducción..."],
+        [24, "Tú, qué manera de aferrarte, tú\nTú, que me orbitas como el sol\nTú, pegada a la pared"],
+        [36, "Tú, que habitas en mi mente, tú\nTú, en cada esquina, tú\nTú, debajo del mantel"],
+        [48, "Estoy cayéndome a pedazos por tu ausencia\nY lo peor es que no quiero verte nunca\nEstoy hundiéndome en el hábito de amarte\nY tú ya me olvidaste"],
+        [72, "Tu mirada en el retrovisor\nTú, con el vestido azul\nTú, llorando en el andén"],
+        [85, "Estoy cayéndome a pedazos por tu ausencia\nY lo peor es que no quiero verte nunca\nEstoy hundiéndome en el hábito de amarte\nY tú ya tienes a otro"],
+        [106, "Tienes a otro\nYa tienes otro\nYa me olvidaste, ah\nYa me olvidaste, uh\nYa me olvidaste"],
+        [142, "Estoy cayéndome a pedazos por tu ausencia\nY lo peor es que no quiero verte nunca\nEstoy hundiéndome en el hábito de amarte\nY tú ya me olvidaste"],
+        [165, "Ya me olvidaste\nYa tienes otro"]
+      ]
     }
   ],
   tema: {
-    animal: 'tortuga',
     frase: 'Soy tu tortuguita: voy despacio, pero esta Navidad también llego a ti. 🐢🎄',
-    respaldo: 'Esta letra la canto mejor yo, pero aquí están tus canciones favoritas 🎶',
-    notaCasete: 'Dale play y piensa en mí. — B.'
+    notaCasete: 'Dale play y lee la letra conmigo — B.'
   }
 };
 
-function cancionValida(c) {
-  const ok = Boolean(c?.titulo?.trim() && c?.artista?.trim() && c?.youtubeId?.trim());
-  if (!ok) console.warn('Canción incompleta:', c);
-  return ok;
-}
-
 const Reproductor = {
-  lista: DATA_BASE.canciones.filter(cancionValida),
+  lista: DATA_BASE.canciones,
   i: 0, video: null, sonando: false, listo: false, raiz: null,
+  tiempoActual: 0, versoActivo: -1,
   alCambiar: () => {},
 
   orden(func, ...args) {
@@ -239,6 +107,12 @@ const Reproductor = {
   saltar(paso) { renderCancion(this.lista[(this.i + paso + this.lista.length) % this.lista.length].id); },
   siguiente() { this.saltar(1); },
   anterior() { this.saltar(-1); },
+  irASegundo(seg) {
+    if (!this.video) return;
+    this.orden('seekTo', seg, true);
+    this.orden('playVideo');
+    this.estado(true);
+  },
   estado(sonando) { this.sonando = sonando; this.pintar(); },
   aviso(texto) { const a = this.raiz?.querySelector('.aviso'); if (a) a.textContent = texto; },
   pintar() {
@@ -251,8 +125,46 @@ const Reproductor = {
     }
     this.alCambiar(this.video ? c : null);
   },
-  apagar() { this.video = null; this.raiz = null; this.sonando = false; this.listo = false; this.alCambiar(null); }
+  sincronizarLetra(seg) {
+    this.tiempoActual = seg;
+    const c = this.lista[this.i];
+    const contenedor = this.raiz?.querySelector('.letra-sync');
+    if (!contenedor || !c?.sync) return;
+
+    let idx = 0;
+    for (let j = 0; j < c.sync.length; j++) {
+      if (seg >= c.sync[j][0]) idx = j;
+      else break;
+    }
+    if (idx === this.versoActivo) return;
+    this.versoActivo = idx;
+
+    const versos = contenedor.querySelectorAll('.verso-sync');
+    versos.forEach((v, k) => {
+      v.classList.toggle('activo', k === idx);
+      v.classList.toggle('pasado', k < idx);
+    });
+    const activo = versos[idx];
+    if (activo) {
+      activo.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  }
 };
+
+function pintarVersos(cancion) {
+  const destino = Reproductor.raiz?.querySelector('.letra-sync');
+  if (!destino) return;
+  Reproductor.versoActivo = -1;
+  destino.replaceChildren();
+  cancion.sync.forEach(([seg, texto], idx) => {
+    const p = document.createElement('p');
+    p.className = 'verso-sync' + (idx === 0 ? ' activo' : '');
+    p.textContent = texto;
+    p.title = 'Toca para saltar a este momento';
+    p.onclick = () => Reproductor.irASegundo(seg);
+    destino.append(p);
+  });
+}
 
 function renderCancion(id) {
   const n = Reproductor.lista.findIndex(c => c.id === id);
@@ -261,7 +173,7 @@ function renderCancion(id) {
   const cancion = Reproductor.lista[n];
   Reproductor.i = n;
   Reproductor.aviso('');
-  Reproductor.raiz.querySelector('.letra').textContent = cancion.letra?.trim() || DATA_BASE.tema.respaldo;
+  pintarVersos(cancion);
 
   if (Reproductor.video && Reproductor.listo) Reproductor.orden('loadVideoById', cancion.youtubeId);
   else {
@@ -286,21 +198,18 @@ function renderCancion(id) {
   return true;
 }
 
-function ofrecerVentana(cancion) {
-  const boton = Object.assign(document.createElement('button'), { className: 'boton', textContent: '♡ escuchar en una ventanita' });
-  boton.onclick = () => window.open('https://www.youtube.com/watch?v=' + encodeURIComponent(cancion.youtubeId), 'cancion', 'width=480,height=420');
-  Reproductor.aviso('Esta solo suena en YouTube ');
-  Reproductor.raiz?.querySelector('.aviso').append(boton);
-}
-
+/* Recibe el tiempo real del iframe de YouTube para sincronizar la letra */
 addEventListener('message', e => {
   if (!Reproductor.video || e.source !== Reproductor.video.contentWindow) return;
   let dato;
   try { dato = JSON.parse(e.data); } catch { return; }
   Reproductor.listo = true;
+  if (dato.event === 'infoDelivery' && typeof dato.info?.currentTime === 'number') {
+    Reproductor.sincronizarLetra(dato.info.currentTime);
+  }
   if (dato.event === 'onError') {
     Reproductor.estado(false);
-    ofrecerVentana(Reproductor.lista[Reproductor.i]);
+    Reproductor.aviso('Abre en Live Server o GitHub Pages para reproducir aquí ♡');
   }
   if (dato.event === 'onStateChange') {
     if (dato.info === 0) Reproductor.siguiente();
@@ -309,4 +218,9 @@ addEventListener('message', e => {
   }
 });
 
-document.addEventListener('securitypolicyviolation', () => Reproductor.aviso('Aquí YouTube está bloqueado: ábrela con Live Server o GitHub Pages.'));
+/* Consulta el segundo actual cada 400ms mientras suena */
+setInterval(() => {
+  if (Reproductor.video && Reproductor.sonando) {
+    Reproductor.video.contentWindow?.postMessage(JSON.stringify({ event: 'listening', id: 'amor' }), '*');
+  }
+}, 400);
