@@ -1,3 +1,10 @@
+@font-face { font-family: 'Caveat'; font-weight: 500; font-style: normal; font-display: swap; src: url(../fonts/caveat-latin-500-normal.woff2) format('woff2'); }
+@font-face { font-family: 'Caveat'; font-weight: 700; font-style: normal; font-display: swap; src: url(../fonts/caveat-latin-700-normal.woff2) format('woff2'); }
+@font-face { font-family: 'Cormorant Garamond'; font-weight: 600; font-style: normal; font-display: swap; src: url(../fonts/cormorant-garamond-latin-600-normal.woff2) format('woff2'); }
+@font-face { font-family: 'Cormorant Garamond'; font-weight: 700; font-style: normal; font-display: swap; src: url(../fonts/cormorant-garamond-latin-700-normal.woff2) format('woff2'); }
+@font-face { font-family: 'Cormorant Garamond'; font-weight: 600; font-style: italic; font-display: swap; src: url(../fonts/cormorant-garamond-latin-600-italic.woff2) format('woff2'); }
+@font-face { font-family: 'Cormorant Garamond'; font-weight: 700; font-style: italic; font-display: swap; src: url(../fonts/cormorant-garamond-latin-700-italic.woff2) format('woff2'); }
+@font-face { font-family: 'VT323'; font-weight: 400; font-style: normal; font-display: swap; src: url(../fonts/vt323-latin-400-normal.woff2) format('woff2'); }
 /* ===== Paleta scrapbook: rosa, pergamino, vino y oro ===== */
 :root {
   --tinta: #431d2e; --vino: #85284d; --rosa: #d4507f; --rosa-suave: #f9d5e2;
@@ -340,3 +347,24 @@ button:focus-visible { outline: 2px dashed var(--vino); outline-offset: 3px; }
   .cuadro { top: auto; bottom: 17%; left: 4%; width: 64px; padding: 3px; }
   .galeria .reverso { font-size: 1rem; padding: 7px; line-height: 1.05; }
 }
+
+/* ===== Papel rasgado ===== */
+:root { --rasgado: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400' preserveAspectRatio='none'%3E%3Cfilter id='f' x='-5%25' y='-5%25' width='110%25' height='110%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.07' numOctaves='3' seed='4'/%3E%3CfeDisplacementMap in='SourceGraphic' scale='11' xChannelSelector='R' yChannelSelector='G'/%3E%3C/filter%3E%3Crect x='5' y='5' width='390' height='390' filter='url(%23f)'/%3E%3C/svg%3E"); }
+.hoja-pergamino, .mensaje-central, .previa, .ficha, #fichas .regalo-navidad, .globo { -webkit-mask: var(--rasgado) 0 0 / 100% 100%; mask: var(--rasgado) 0 0 / 100% 100%; }
+.previa { padding-bottom: 30px; } .lacre { bottom: 6px; }
+/* ===== Efectos (js/efectos.js) ===== */
+#magia { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 2400; pointer-events: none; }
+#cielo-vivo { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
+.guirnalda { position: absolute; left: 0; top: 0; width: 100%; height: 34px; z-index: 9; pointer-events: none; overflow: visible; }
+.guirnalda circle { animation: foco 1.8s ease-in-out infinite alternate; }
+@keyframes foco { from { opacity: .45; } to { opacity: 1; filter: drop-shadow(0 0 5px currentColor); } }
+.telon { position: fixed; inset: 0; z-index: 2800; pointer-events: none; display: grid; place-items: center; }
+.telon svg { width: 40px; height: 40px; fill: #c9547d; animation: telon 1.3s var(--suave) forwards; }
+@keyframes telon { 0% { scale: 0; opacity: 1; } 45% { scale: 70; opacity: .95; } 100% { scale: 95; opacity: 0; } }
+.ramo-sobre { transform: perspective(700px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .3s ease-out; }
+/* ===== Modo sincronizar (js/sincronizar.js) ===== */
+.abrir-sync { display: block; margin: 0 auto 8px; font-size: 1rem; text-decoration: underline; }
+.panel-sync { display: grid; gap: 8px; text-align: center; padding: 4px; }
+.panel-sync textarea { width: 100%; height: 130px; padding: 8px; font: 500 1.1rem 'Caveat', cursive; color: var(--tinta); background: var(--crema); border: 2px dashed var(--borde); border-radius: 8px; user-select: text; -webkit-user-select: text; }
+.panel-sync .linea { min-height: 3em; font-size: 1.35rem; color: var(--vino); }
+.col-letra.editando .letra-sync, .col-letra.editando .abrir-sync { display: none; }
