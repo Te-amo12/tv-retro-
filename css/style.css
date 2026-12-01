@@ -43,6 +43,27 @@ svg:has(> use) { stroke: var(--tinta); stroke-width: 2.4; }
 .boton { padding: 4px 18px; background: var(--rosa-suave); border: var(--trazo); border-radius: var(--irregular); box-shadow: 3px 4px 0 var(--tinta); transition: translate .12s var(--suave), box-shadow .12s var(--suave); }
 .boton:active { translate: 3px 4px; box-shadow: 0 0 0 var(--tinta); }
 
+/* ===== Pantalla de carga: un corazón que late mientras todo se prepara ===== */
+#cargando {
+  position: fixed; inset: 0; z-index: 4000; display: grid; place-content: center;
+  background: #fbe8e6; transition: opacity .9s var(--suave), visibility .9s;
+}
+#cargando.listo { opacity: 0; visibility: hidden; }
+.cargando-corazon { font-size: 4rem; color: var(--rosa); animation: latir 1.2s var(--suave) infinite; }
+
+/* ===== Botón de silencio: aparece al salir del sobre ===== */
+#som {
+  position: fixed; top: 12px; left: 50%; translate: -50% 0; z-index: 2000;
+  display: grid; place-content: center; width: 40px; height: 40px; padding: 0;
+  background: var(--crema); border: var(--trazo); border-radius: 50%;
+  font-size: 1.25rem; box-shadow: 2px 3px 0 var(--tinta);
+  opacity: 0; pointer-events: none;
+  transition: opacity .5s var(--suave), translate .12s var(--suave), box-shadow .12s var(--suave), background .2s;
+}
+body:has(#ramo.fuera) #som { opacity: 1; pointer-events: auto; }
+#som:active { translate: -50% 3px; box-shadow: 0 0 0 var(--tinta); }
+#som[aria-pressed="true"] { background: var(--rosa-suave); }
+
 /* ===== Escena 1: sobre y ramo ===== */
 #ramo canvas { width: 100%; height: 100%; display: block; }
 .dedica { position: absolute; left: 0; right: 0; bottom: 2.5%; text-align: center; color: var(--vino); font-size: 1.8rem; line-height: 1.1; transition: opacity 1.5s var(--suave), visibility 1.5s; }
@@ -146,29 +167,62 @@ svg:has(> use) { stroke: var(--tinta); stroke-width: 2.4; }
 .flor { position: absolute; bottom: 17%; width: 48px; height: 72px; transform-origin: bottom; animation: mecer 6s var(--suave) infinite; }
 .flor-1 { left: 7%; } .flor-2 { left: 20%; bottom: 15%; scale: .7; animation-delay: -2s; } .flor-3 { right: 9%; animation-delay: -4s; }
 @keyframes mecer { 50% { rotate: 6deg; } }
-.saludo { position: absolute; top: 12px; left: 16px; right: 16px; display: flex; justify-content: space-between; align-items: baseline; }
+
+/* Saludo: título, saludo por hora y reloj */
+.saludo { position: absolute; top: 12px; left: 16px; right: 16px; display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 2px 12px; }
 .saludo h1 { font-size: 2.2rem; color: var(--vino); rotate: -2deg; }
-#hora { font: 1.4rem 'VT323', monospace; color: var(--vino); }
-[data-fondo="noche"] :is(.saludo h1, #hora), [data-fondo="atardecer"] :is(.saludo h1, #hora) { color: #fff; }
+.saludo-dia { font-size: 1.2rem; line-height: 1.1; color: var(--vino); opacity: .78; width: 100%; }
+#hora { font: 1.4rem 'VT323', monospace; color: var(--vino); margin-left: auto; }
+[data-fondo="noche"] :is(.saludo h1, .saludo-dia, #hora),
+[data-fondo="atardecer"] :is(.saludo h1, .saludo-dia, #hora) { color: #fff; }
+[data-fondo="noche"] .saludo-dia,
+[data-fondo="atardecer"] .saludo-dia { opacity: .9; }
+
 /* Contador: una nota pegada al cielo */
 #contador { position: absolute; left: 18px; top: 76px; width: 134px; padding: 14px 8px 10px; line-height: 1; background: var(--amarillo); box-shadow: 2px 8px 14px #43202f33; }
 #contador span { display: block; }
 #contador b { display: block; font-size: 3.8rem; line-height: .95; color: var(--rosa); }
+
+/* Aniversario: el contador se ilumina solo cuando corresponde */
+body.aniversario #contador,
+body.mes-versario #contador {
+  animation: latir 1.6s var(--suave) infinite;
+  box-shadow: 0 0 22px #e0558a80, 2px 8px 14px #43202f33;
+}
+body.aniversario .saludo-dia::after { content: ' · ¡feliz aniversario! ♡'; color: var(--rosa); }
+
 /* Estante: cuatro objetos dibujados, grandes y fáciles de tocar */
 #estante { position: absolute; left: 50%; translate: -50% 0; bottom: max(10px, env(safe-area-inset-bottom)); z-index: 999; display: flex; justify-content: space-around; width: min(96vw, 420px); padding: 8px 6px 4px;
   background: repeating-linear-gradient(92deg, #0000 0 17px, #5a2d1018 18px 19px), #d9a06e; border: var(--trazo); border-radius: var(--irregular); box-shadow: 0 8px 0 #7d4a35, 0 14px 18px #43202f44; }
-.app { display: flex; flex-direction: column; align-items: center; width: 22%; line-height: 1; rotate: var(--giro); transition: translate .25s var(--rebote); }
+.app { display: flex; flex-direction: column; align-items: center; width: 28%; line-height: 1; rotate: var(--giro); transition: translate .25s var(--rebote); }
 .app svg { width: min(64px, 16vw); height: min(64px, 16vw); margin-top: -26px; filter: drop-shadow(0 4px 3px #43202f40); }
 .app:hover, .app:active { translate: 0 -7px; }
 #mini { position: absolute; left: 50%; translate: -50% 0; bottom: 108px; z-index: 996; display: flex; align-items: center; gap: 4px; max-width: 86vw; padding: 2px 12px; background: var(--crema); border: var(--trazo); border-radius: 22px; }
 #mini .nombre { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 #mini button { padding: 0 6px; }
+
 /* La tortuga pasea sobre la loma */
 .pixel { display: block; width: 100%; shape-rendering: crispEdges; }
 #tortuga { position: absolute; left: 4%; bottom: 142px; z-index: 5; width: 66px; animation: pasear 28s var(--suave) infinite alternate; }
 @keyframes pasear { from { left: 4%; } to { left: calc(96% - 66px); } }
 .globo { position: absolute; left: 14px; right: 14px; bottom: 216px; z-index: 997; max-width: 360px; margin: auto; padding: 10px 16px; font-size: 1.5rem; text-align: center; background: var(--crema); border: var(--trazo); border-radius: var(--irregular); }
 .sube { position: fixed; bottom: -30px; z-index: 1000; pointer-events: none; color: var(--rosa); }
+
+/* ===== Estrellas: solo cuando cae la noche ===== */
+#estrellas { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; opacity: 0; transition: opacity 1.4s var(--suave); }
+[data-fondo="noche"] #estrellas { opacity: 1; }
+#estrellas svg { display: block; width: 100%; height: 100%; }
+#estrellas .fugaz {
+  position: absolute; width: 120px; height: 1.5px;
+  background: linear-gradient(90deg, transparent, #fff 45%, transparent);
+  border-radius: 2px;
+  animation: fugaz 1.3s ease-in forwards;
+}
+@keyframes fugaz {
+  from { opacity: 0; transform: translate(0, 0) rotate(22deg); }
+  12%  { opacity: 1; }
+  to   { opacity: 0; transform: translate(220px, 90px) rotate(22deg); }
+}
 
 /* ===== Ventanas: hojas sueltas, centradas y torcidas ===== */
 .ventana { position: absolute; inset: 62px 0 116px; margin: auto; width: min(92vw, 380px); height: fit-content; max-height: calc(100% - 178px); display: flex; flex-direction: column; background: var(--crema); border: var(--trazo); border-radius: var(--irregular); box-shadow: 8px 11px 0 #43202f33; rotate: var(--giro);
@@ -202,7 +256,7 @@ svg:has(> use) { stroke: var(--tinta); stroke-width: 2.4; }
 .controles .boton { min-width: 56px; font-family: 'VT323', monospace; }
 .aviso:empty, .reproductor:empty, .letra:empty { display: none; }
 .pistas { text-align: left; padding-left: 28px; }
-.pistas li { border-bottom: 2px dashed #e0558a55; }
+.pistas li { border-bottom: 2px dashed #e0558a55; vertical-align: top; }
 .pista { display: inline-block; vertical-align: top; width: 100%; padding: 4px 6px; text-align: left; font-size: 1.45rem; line-height: 1.05; transition: background .25s var(--suave); }
 .pista small { display: block; font-size: 1.05rem; opacity: .75; }
 .pista.on { background: linear-gradient(#0000 55%, var(--amarillo) 55%); }
@@ -221,7 +275,6 @@ svg:has(> use) { stroke: var(--tinta); stroke-width: 2.4; }
 /* Con el mixtape abierto el mini reproductor sobra: ya están sus botones */
 #escritorio:has(.v-mixtape:not([hidden])) #mini { display: none; }
 .pistas li::marker { font-size: 1.2rem; }
-.pistas li { vertical-align: top; }
 
 /* Jardín: los lirios brotan desde el suelo, como si crecieran de verdad */
 #jardin { position: absolute; inset: 0; pointer-events: none; }
@@ -230,6 +283,7 @@ svg:has(> use) { stroke: var(--tinta); stroke-width: 2.4; }
 [data-fondo="noche"] .brote { filter: brightness(.65); }
 .consejo { position: absolute; left: 0; right: 0; bottom: 214px; text-align: center; font-size: 1.35rem; color: var(--vino); pointer-events: none; }
 [data-fondo="noche"] .consejo { color: var(--rosa-suave); }
+
 /* Mariposas de día, luciérnagas de noche: el paisaje nunca está quieto */
 .bicho { position: absolute; left: 20%; top: 40%; width: 4px; height: 15px; border-radius: 4px; background: var(--tinta); pointer-events: none; animation: volar 17s var(--suave) infinite alternate; }
 .bicho::before, .bicho::after { content: ''; position: absolute; top: -2px; width: 13px; height: 17px; border-radius: 70% 40% 60% 50%; background: radial-gradient(circle, #fff 2px, var(--rosa) 3px); border: 1.5px solid var(--tinta); animation: aletear .5s var(--suave) infinite alternate; }
@@ -241,15 +295,37 @@ svg:has(> use) { stroke: var(--tinta); stroke-width: 2.4; }
 @keyframes volar { 25% { translate: 40px -34px; rotate: 14deg; } 50% { translate: -24px 22px; rotate: -12deg; } 75% { translate: 52px 30px; rotate: 9deg; } 100% { translate: -40px -20px; rotate: -8deg; } }
 [data-fondo="noche"] .bicho::before, [data-fondo="noche"] .bicho::after { display: none; }
 [data-fondo="noche"] .bicho { width: 7px; height: 7px; border-radius: 50%; background: #fff3a0; box-shadow: 0 0 10px 4px #fff3a088; }
+
 /* La carta aparece línea por línea, al ritmo de quien la lee */
 .v-carta p { animation: asomar 1s var(--suave) both; }
 .v-carta p:nth-child(2) { animation-delay: .6s; } .v-carta p:nth-child(3) { animation-delay: 1.4s; }
 .v-carta p:nth-child(4) { animation-delay: 2.2s; } .v-carta p:nth-child(5) { animation-delay: 3s; }
 @keyframes asomar { from { opacity: 0; translate: 0 10px; filter: blur(3px); } }
-/* Estante de tres objetos, mejor repartidos */
-.app { width: 28%; }
 
+/* ===== Responsive ===== */
 /* Pantallas bajas: se ocultan adornos para que nada se encime */
-@media (max-height: 680px) { .cuadro, .nube { display: none; } #contador { width: 112px; top: 62px; } #contador b { font-size: 2.8rem; } .ventana { inset: 52px 0 138px; max-height: calc(100% - 190px); } .v-mixtape { inset: 50px 0 98px; max-height: calc(100% - 148px); } .dedica { font-size: 1.3rem; bottom: 1%; } .dedica b { font-size: 2.3rem; line-height: .95; } .dedica .boton { font-size: 1.15rem; margin-top: 2px; } .casete { padding-block: 4px 8px; margin-bottom: 8px; } }
+@media (max-height: 680px) {
+  .cuadro, .nube { display: none; }
+  #contador { width: 112px; top: 62px; }
+  #contador b { font-size: 2.8rem; }
+  .ventana { inset: 52px 0 138px; max-height: calc(100% - 190px); }
+  .v-mixtape { inset: 50px 0 98px; max-height: calc(100% - 148px); }
+  .dedica { font-size: 1.3rem; bottom: 1%; }
+  .dedica b { font-size: 2.3rem; line-height: .95; }
+  .dedica .boton { font-size: 1.15rem; margin-top: 2px; }
+  .casete { padding-block: 4px 8px; margin-bottom: 8px; }
+  .saludo h1 { font-size: 1.8rem; }
+  .saludo-dia { font-size: 1rem; }
+}
+
 /* Respeto a quien prefiere menos movimiento */
-@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* Accesibilidad: más contraste para quien lo necesita */
+@media (prefers-contrast: more) {
+  :root { --tinta: #1a0812; --vino: #5e0d2c; --rosa: #c0366b; }
+  .escena::after { display: none; }
+  .escena { background-color: var(--crema); }
+}
